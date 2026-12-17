@@ -369,7 +369,7 @@ window.SITE = {
       ink: '#000000',
       cover: 'assets/posters/water-towers.webp',
       /* optional: on the homepage these swap one after another while the row is hovered */
-      previews: ['assets/posters/water-towers-sm.webp', 'assets/posters/jabalia-sm.webp', 'assets/posters/october-700-sm.webp', 'assets/posters/sof-sof-sm.webp'],
+      previews: ['assets/posters/water-towers-sm.webp', 'assets/posters/jabalia-sm.webp', 'assets/posters/october-700-sm.webp', 'assets/posters/sof-sof-sm.webp', 'assets/posters/screen-prints-sm.webp'],
       summary: 'A series of posters.',
       intro: 'Click a poster to see it larger, with a line about it.',
       roles: ['Poster design', 'Typography'],
@@ -379,7 +379,8 @@ window.SITE = {
           { src: 'assets/posters/water-towers.webp', thumb: 'assets/posters/water-towers-sm.webp', title: 'Water towers', alt: 'Sepia photographs of nine water towers, each traced in thick black marker, with handwritten Hebrew place names and arrows around the grid', text: 'Nine water towers, photographed and traced by hand, each one named after its place.' },
           { src: 'assets/posters/jabalia.webp', thumb: 'assets/posters/jabalia-sm.webp', title: 'Jabalia, second round', alt: 'Vertical white Hebrew headline over a blue sky and destroyed buildings, with a short Hebrew text and the date 29.05.2024', text: 'After nearly two months of fighting in Jabalia we left, then went back for two more weeks. 29.05.2024.' },
           { src: 'assets/posters/october-700.webp', thumb: 'assets/posters/october-700-sm.webp', title: '700 October', alt: 'Black poster with the Hebrew words "700 in October" in the centre, 699 fading above and 701 below', text: 'October keeps counting: 699, 700, 701.' },
-          { src: 'assets/posters/sof-sof.webp', thumb: 'assets/posters/sof-sof-sm.webp', title: 'Sof Sof', alt: 'The Hebrew words "sof sof" (finally) written twice in yellow ribbons on white', text: '“Sof sof”, finally, written in yellow ribbons.' }] }
+          { src: 'assets/posters/sof-sof.webp', thumb: 'assets/posters/sof-sof-sm.webp', title: 'Sof Sof', alt: 'The Hebrew words "sof sof" (finally) written twice in yellow ribbons on white', text: '“Sof sof”, finally, written in yellow ribbons.' },
+          { src: 'assets/posters/screen-prints.webp', thumb: 'assets/posters/screen-prints-sm.webp', video: 'assets/posters/screen-prints.mp4', videoPoster: 'assets/posters/screen-prints-poster.webp', title: 'Screen prints', alt: 'Screen-printed poster of everyday Israeli icons, a chair, cactus, hamsa, falafel and the word chai, in blue on cream paper, on top of a stack of prints', text: 'Posters printed by hand in screen printing.' }] }
       ]
     },
     {

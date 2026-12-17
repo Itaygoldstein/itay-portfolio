@@ -153,11 +153,13 @@
     const show = () => {
       const e = items[i];
       d.innerHTML = `<button class="lb-x" type="button" aria-label="Close">Close</button>
-        <figure><img src="${esc(e.src)}" alt="${esc(e.alt || e.title || '')}"><figcaption><b>${esc(e.title || '')}</b>${[e.type, e.year].filter(Boolean).length ? ' ' + [e.type, e.year].filter(Boolean).map(esc).join(' · ') : ''}${e.text ? `<span>${esc(e.text)}</span>` : ''}</figcaption></figure>
+        <figure>${e.video ? `<video src="${esc(e.video)}" poster="${esc(e.videoPoster || e.src)}" controls playsinline loop aria-label="${esc(e.title || 'Video')}"></video>` : `<img src="${esc(e.src)}" alt="${esc(e.alt || e.title || '')}">`}<figcaption><b>${esc(e.title || '')}</b>${[e.type, e.year].filter(Boolean).length ? ' ' + [e.type, e.year].filter(Boolean).map(esc).join(' · ') : ''}${e.text ? `<span>${esc(e.text)}</span>` : ''}</figcaption></figure>
         ${items.length > 1 ? `<button class="lb-p" type="button" aria-label="Previous">←</button><button class="lb-n" type="button" aria-label="Next">→</button>` : ''}`;
       d.querySelector('.lb-x').onclick = close;
       const p = d.querySelector('.lb-p'), n = d.querySelector('.lb-n');
       if (p) { p.onclick = () => { i = (i - 1 + items.length) % items.length; show(); }; n.onclick = () => { i = (i + 1) % items.length; show(); }; }
+      const v = d.querySelector('video');   /* a clicked poster with a film plays at once, with sound if the browser allows */
+      if (v) v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
       d.querySelector('.lb-x').focus();
     };
     const key = e => { if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') d.querySelector('.lb-n')?.click(); if (e.key === 'ArrowLeft') d.querySelector('.lb-p')?.click(); e.stopPropagation(); };
@@ -234,7 +236,7 @@
         return `<div class="media c${clamp(b.cols || 1, 1, 3)}${crop ? ' crop' : ''}${b.plain ? ' plain' : ''}${b.width ? ' narrow' : ''}"${w}>${(b.items || []).map(it => item(it, crop, b.ratio)).join('')}</div>`;
       }
       if (b.type === 'posters') {   /* every poster at once; a click opens it large with its line */
-        return `<ul class="posters">${(b.items || []).map((it, k) => `<li><button type="button" class="po" data-k="${k}" aria-label="Open ${esc(it.title)}"><img src="${esc(it.thumb || it.src)}" alt="${esc(it.alt || it.title)}" loading="lazy" decoding="async"></button><p class="po-t">${esc(it.title)}</p></li>`).join('')}</ul>`;
+        return `<ul class="posters">${(b.items || []).map((it, k) => `<li><button type="button" class="po${it.video ? ' has-video' : ''}" data-k="${k}" aria-label="Open ${esc(it.title)}"><img src="${esc(it.thumb || it.src)}" alt="${esc(it.alt || it.title)}" loading="lazy" decoding="async"></button><p class="po-t">${esc(it.title)}</p></li>`).join('')}</ul>`;
       }
       if (b.type === 'sub') return `<h3 class="sub${b.arrow ? ' arrow' : ''}">${b.arrow ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>' : ''}${esc(b.text)}</h3>`;   /* a small heading between images */
       if (b.type === 'film') {
