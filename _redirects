@@ -1,0 +1,4 @@
+# one address: send the netlify.app copy to the real domain
+https://itaygoldstein.netlify.app/*  https://itaygoldstein.com/:splat  301!
+# every page path (/about, /homie...) is served by the one-page site
+/*  /index.html  200

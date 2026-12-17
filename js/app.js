@@ -1,6 +1,7 @@
 /* Itay Goldstein — site behaviour (version B: index list).
    Reads window.SITE (js/content.js) and window.ASSET_SIZES (js/manifest.js).
-   Routes on the address hash: #  (work), #about, #archive, #<project-id>. */
+   On the live site the address is a clean path: /  (work), /about, /<project-id>.
+   Anywhere else (a preview, a file) it falls back to the hash: #about, #<project-id>. */
 {
   const S = window.SITE;
   const SZ = window.ASSET_SIZES || {};
@@ -12,6 +13,9 @@
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
 
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  /* clean paths on the real site; hashes elsewhere */
+  const CLEAN = /(^|\.)itaygoldstein\.com$|\.netlify\.app$/.test(location.hostname);
+  const href = id => CLEAN ? '/' + (id || '') : '#' + (id || '');
   const list = () => S.projects.filter(p => p.visible !== false).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
   const isVideo = src => /\.(mp4|webm|mov)$/i.test(src || '');
   const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -26,7 +30,7 @@
   /* ── chrome: menu and footer ─────────────────────────────────────────── */
   const email = (S.person.links.find(l => /^mailto:/.test(l.url)) || {}).url || `mailto:${S.person.email}`;
   document.querySelector('.nav').innerHTML = [
-    roll('About', '#about', '', ' data-route="about"')].join('');
+    roll('About', href('about'), '', ' data-route="about"')].join('');
   document.querySelector('.foot-copy').textContent = `© ${new Date().getFullYear()}. All rights reserved.`;
   document.querySelector('.foot-links').innerHTML = S.person.links.map(l => roll(l.label, l.url)).join('');
 
@@ -41,7 +45,7 @@
 
   /* ── routing ─────────────────────────────────────────────────────────── */
   function route() {
-    const h = decodeURIComponent(location.hash.slice(1));
+    const h = decodeURIComponent(CLEAN ? location.pathname.replace(/^\/+|\/+$/g, '') : location.hash.slice(1));
     if (h === 'about') return { view: 'about' };
     const p = list().find(x => x.id === h);
     return p ? { view: 'project', p } : { view: 'home' };
@@ -90,7 +94,7 @@
   }
 
   /* ── homepage: the index ─────────────────────────────────────────────── */
-  const rowHTML = (p, i, label = ['Project', 'Category', 'Year'], extra = '') => `<a class="row${darkInk(p.ink) ? ' dark' : ''}${extra}" href="#${esc(p.id)}" data-id="${esc(p.id)}" style="--c:${esc(p.color)};--ink:${esc(p.ink)}" aria-label="${esc(p.title)}, ${esc(p.category)}${p.year ? ', ' + esc(p.year) : ''}">
+  const rowHTML = (p, i, label = ['Project', 'Category', 'Year'], extra = '') => `<a class="row${darkInk(p.ink) ? ' dark' : ''}${extra}" href="${esc(href(p.id))}" data-id="${esc(p.id)}" style="--c:${esc(p.color)};--ink:${esc(p.ink)}" aria-label="${esc(p.title)}, ${esc(p.category)}${p.year ? ', ' + esc(p.year) : ''}">
       <span class="fill" aria-hidden="true"></span>
       ${cell(label[0], p.title, 300 + i * 70)}${cell(label[1], p.category, 330 + i * 70)}${cell(label[2], p.year || '—', 360 + i * 70)}</a>`;
 
@@ -192,7 +196,7 @@
 
   /* ── project page: images on the left, the details stay put on the right ── */
   /* the two coloured buttons at the end of a project: previous on the left, next on the right */
-  const pnBtn = (p, dir) => `<a class="pn-b ${dir}" href="#${esc(p.id)}" data-id="${esc(p.id)}" style="--c:${esc(p.color)};--ink:${esc(p.ink)}">
+  const pnBtn = (p, dir) => `<a class="pn-b ${dir}" href="${esc(href(p.id))}" data-id="${esc(p.id)}" style="--c:${esc(p.color)};--ink:${esc(p.ink)}">
       <span class="lbl">${dir === 'next' ? 'Next project' : 'Previous project'}</span>
       <span class="pn-t"><span class="pn-a" aria-hidden="true">${dir === 'next' ? '→' : '←'}</span><span class="val">${esc(p.title)}</span></span>
       <span class="pn-m">${esc(p.category)}${p.year ? ' · ' + esc(p.year) : ''}</span></a>`;
@@ -332,7 +336,7 @@
       <div class="p-main">${(p.blocks || []).map(block).join('')}</div>
     </article>
     ${ps.length > 1 ? `<nav class="pn" aria-label="Previous and next project">${pnBtn(prev, 'prev')}${pnBtn(next, 'next')}</nav>` : ''}
-    <p class="pn-all"><a href="#">All projects</a></p>`;
+    <p class="pn-all"><a href="${href('')}">All projects</a></p>`;
 
     revealOnScroll([...main.querySelectorAll('.p-main > *')], 110, 200);
     playOnView([...main.querySelectorAll('.stats, .flow, .jt, .duo, .tl, .ia, .ia2, .flows')]);
@@ -356,8 +360,8 @@
 
     const keys = e => {
       if (e.metaKey || e.ctrlKey || e.altKey || /input|textarea|select/i.test(e.target.tagName)) return;
-      if (e.key === 'ArrowRight') location.hash = next.id;
-      if (e.key === 'ArrowLeft') location.hash = prev.id;
+      if (e.key === 'ArrowRight') nav(next.id);
+      if (e.key === 'ArrowLeft') nav(prev.id);
     };
     addEventListener('keydown', keys);
     cleanup.push(() => removeEventListener('keydown', keys));
@@ -540,7 +544,23 @@
 
   /* ── start ───────────────────────────────────────────────────────────── */
   document.querySelector('.skip').addEventListener('click', e => { e.preventDefault(); main.focus(); });
-  addEventListener('hashchange', go);
+  /* move between pages without reloading */
+  function nav(id) {
+    if (!CLEAN) { location.hash = id; return; }
+    if (location.pathname !== href(id)) history.pushState(null, '', href(id));
+    go();
+  }
+  if (CLEAN) {
+    /* old #links (and the netlify.app address) land on the clean path */
+    if (location.hash.length > 1 && location.hash !== '#main') history.replaceState(null, '', href(decodeURIComponent(location.hash.slice(1))));
+    document.querySelectorAll('a.logo').forEach(a => a.setAttribute('href', '/'));
+    document.addEventListener('click', e => {
+      const a = e.target.closest?.('a[href^="/"]');
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
+      e.preventDefault(); nav(a.getAttribute('href').slice(1));
+    });
+    addEventListener('popstate', go);
+  } else addEventListener('hashchange', go);
   const pre = document.querySelector('.pre');
   const seen = (() => { try { return sessionStorage.getItem('ig-pre'); } catch (e) { return null; } })();
   if (reduce.matches || seen) { pre.remove(); go(); }
