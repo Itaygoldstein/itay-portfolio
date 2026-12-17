@@ -48,6 +48,7 @@ body { display: flex; flex-direction: column; min-height: 100svh; }
 /* words that slide up into place */
 .mk { display: block; overflow: hidden; }
 .mk > span { display: block; }
+.mk.lbl { padding-bottom: 2px; margin-bottom: 3px; line-height: 10px; }   /* room for g, y, p below the line */
 .in-roll .mk > span { animation: rollin 1s var(--ease-roll) both; animation-delay: var(--d, 0ms); }
 @keyframes rollin { from { transform: translateY(105%); } to { transform: none; } }
 @keyframes fadein { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
@@ -445,7 +446,7 @@ body.dark ::selection { background: #ededed; color: #000; }
 .ab-hero { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--pad); align-items: end; padding: calc(var(--head) + 40px) 0 90px; }
 .ab-text { grid-column: 1; font-size: 18px; line-height: 23px; display: flex; flex-direction: column; gap: 14px; max-width: 30em; }
 .ab-pic { grid-column: 3; align-self: end; justify-self: end; width: min(100%, 340px, calc((100svh - var(--head) - 250px) * .75)); rotate: 1.2deg; }
-.ab-pic img { width: 100%; height: auto; filter: drop-shadow(0 1px 1px rgba(0,0,0,.1)) drop-shadow(0 16px 30px rgba(0,0,0,.12)); }
+.ab-pic img { width: 100%; height: auto; border-radius: 6px; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 12px 28px rgba(0,0,0,.10); }
 .ab-list { margin-top: 26px; }
 .ab-list h2 { margin-bottom: 4px; }
 .ab-row { display: grid; grid-template-columns: 90px minmax(0, 1fr); column-gap: 20px; font-size: 14px; line-height: 20px; padding: 6px 0; }

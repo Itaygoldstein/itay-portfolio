@@ -182,14 +182,14 @@ window.SITE = {
       year: '2026',
       color: '#F05D28',
       ink: '#FFFFFF',
-      cover: 'assets/homie/cover.webp',
+      cover: 'assets/homie/cover-2.webp',
       coverAlt: 'Homie: Feel at home in your new neighbourhood, with app screens on phones',
       roles: ['UX research', 'UX/UI', 'Product design', 'Prototyping'],
       meta: [['Year', '2026'], ['Type', 'Mobile app']],
       summary: 'Feel at home in your new neighbourhood.',
       intro: 'A mobile app for people who have just moved: local cafés and parks, events, groups and tips from neighbours, in one place.',
       blocks: [
-        { type: 'media', cols: 1, plain: true, items: [{ src: 'assets/homie/hero-phones.webp', alt: 'Four Homie screens on phones: home, map, community and a place page' }] },
+        { type: 'media', cols: 1, items: [{ src: 'assets/homie/hero-3d.webp', alt: 'Three Homie screens on floating phones: community, home and an event page' }] },
 
         { type: 'text', label: 'Problem',
           body: ['After a move, everyday life has to be rebuilt from scratch. Local information is scattered across several apps, online recommendations are hard to trust, and it is hard to see what is happening nearby.'] },
