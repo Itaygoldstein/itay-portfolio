@@ -312,9 +312,10 @@ window.SITE = {
         { type: 'media', cols: 2, ratio: '4/5', items: [
           { src: 'assets/vinyl/mockup.webp', alt: 'Sleeves with records' },
           { src: 'assets/vinyl/in-hand.webp', alt: 'Sleeve held in front of a face' }] },
-        { type: 'media', cols: 1, width: '62%', items: [
-          { src: 'assets/vinyl/lettering.webp', alt: 'Hand-lettered album title' }] },
-        { type: 'film', src: 'assets/vinyl/process.mp4', poster: 'assets/vinyl/process-poster.webp', ratio: '9/16', width: '46%', title: 'Process', text: 'From print and lettering to the finished sleeve.' }
+        /* an image and a film side by side, at the same height */
+        { type: 'pair',
+          image: { src: 'assets/vinyl/lettering.webp', alt: 'Hand-lettered album title', ratio: [1, 1] },
+          film: { src: 'assets/vinyl/process.mp4', poster: 'assets/vinyl/process-poster.webp', ratio: [9, 16], title: 'Process', text: 'From print and lettering to the finished sleeve.' } }
       ]
     },
     /* ───────────────────────── 5. LEBANON (photo sequence) ───────────────────────── */

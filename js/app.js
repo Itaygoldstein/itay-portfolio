@@ -251,6 +251,12 @@
         return `<ul class="posters">${(b.items || []).map((it, k) => `<li><button type="button" class="po${it.video ? ' has-video' : ''}" data-k="${k}" aria-label="Open ${esc(it.title)}"><img src="${esc(it.thumb || it.src)}" alt="${esc(it.alt || it.title)}" loading="lazy" decoding="async"></button><p class="po-t">${esc(it.title)}</p></li>`).join('')}</ul>`;
       }
       if (b.type === 'sub') return `<h3 class="sub${b.arrow ? ' arrow' : ''}">${b.arrow ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>' : ''}${esc(b.text)}</h3>`;   /* a small heading between images */
+      if (b.type === 'pair') {   /* column widths follow each piece's proportions, so both come out the same height */
+        const [iw, ih] = b.image.ratio || [1, 1], [fw, fh] = b.film.ratio || [9, 16];
+        return `<div class="pair" style="grid-template-columns:${iw / ih}fr ${fw / fh}fr">
+          <div class="m" style="aspect-ratio:${iw}/${ih}"><img src="${esc(b.image.src)}" alt="${esc(b.image.alt || '')}" loading="lazy" decoding="async"></div>
+          ${block({ type: 'film', ...b.film, ratio: `${fw}/${fh}` })}</div>`;
+      }
       if (b.type === 'film') {
         return `<figure class="film"${b.width ? ` style="width:${esc(b.width)};margin-inline:auto"` : ''}><div class="m" style="aspect-ratio:${esc(b.ratio || '16/9')}"><video controls muted loop playsinline preload="none"${b.poster ? ` poster="${esc(b.poster)}"` : ''} aria-label="${esc(b.title || 'Video')}"><source src="${esc(b.src)}" type="video/mp4"></video></div>
           <figcaption><span class="lbl">${esc(b.title || '')}</span><p>${esc(b.text || '')}</p></figcaption></figure>`;
