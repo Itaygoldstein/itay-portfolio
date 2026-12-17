@@ -473,9 +473,10 @@ body.dark ::selection { background: var(--page-fg); color: var(--page-bg); }
 .ex-cap { display: flex; justify-content: space-between; gap: 10px; margin-top: 8px; font-size: 9px; line-height: 12px; font-weight: 400; letter-spacing: .2px; }
 /* opened poster: the picture on the left, its details on the right, like a project page */
 .lb { position: fixed; inset: 0; z-index: 80; background: rgba(255, 255, 255, .98); display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); column-gap: var(--pad); padding: calc(var(--head) + 10px) var(--pad) 40px; }
-.lb-media { display: flex; align-items: center; justify-content: flex-start; min-height: 0; }
+.lb-media { display: flex; align-items: center; justify-content: center; min-height: 0; }
 .lb-media img, .lb-media video { max-width: 100%; max-height: calc(100svh - var(--head) - 50px); width: auto; height: auto; }
-.lb-info { display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(30px, 6vh, 70px); min-height: 0; }
+.lb-info { display: flex; flex-direction: column; justify-content: flex-start; gap: 26px; min-height: 0; padding-top: 30vh; }   /* title always starts at the same height; text grows downwards */
+.lb-nav { margin-top: auto; }   /* previous / next stay pinned at the bottom */
 .lb-meta { display: flex; flex-direction: column; gap: 14px; }
 .lb-head { display: flex; justify-content: space-between; gap: 20px; }
 .lb-count { text-align: right; flex: none; }
@@ -533,7 +534,7 @@ html.has-cur, html.has-cur * { cursor: none !important; }
   .lb { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; row-gap: 22px; padding: 56px 14px 24px; overflow: auto; }
   .lb-media { justify-content: center; }
   .lb-media img, .lb-media video { max-height: 62svh; }
-  .lb-info { gap: 18px; }
+  .lb-info { gap: 18px; padding-top: 0; }
   .lb-info .val, .lb-text { font-size: 16px; line-height: 21px; }
 }
 @media (max-height: 640px) and (min-width: 992px) { .p-info { position: static; height: auto; padding-top: max(200px, 34vh); justify-content: flex-start; } }
