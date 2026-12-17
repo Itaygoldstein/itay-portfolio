@@ -367,13 +367,14 @@ body[data-view="project"] .foot, body[data-view="archive"] .foot { margin-top: 1
 
 /* films with sound: native controls, a caption under each */
 .film { margin: 0; }
+* + .film { margin-top: 60px; }
 .film + .film { margin-top: 90px; }
 .film .m { background: #000; }
 .film video { width: 100%; height: 100%; object-fit: contain; }
 .film figcaption { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 20px; margin-top: 14px; }
 .film figcaption .lbl { font-size: 12px; line-height: 19px; font-weight: 500; margin: 0; }
 .film figcaption p { font-size: 14px; line-height: 19px; max-width: 34em; }
-@media (max-width: 600px) { .film + .film { margin-top: 56px; } .film figcaption { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+@media (max-width: 600px) { .film[style] { width: 78% !important; } .film + .film { margin-top: 56px; } .film figcaption { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
 
 .sound-on { position: fixed; left: 50%; bottom: 24px; z-index: 45; translate: -50% 0; padding: 11px 18px; border: 0; border-radius: 999px; background: #000; color: #fff; font-size: 12px; line-height: 14px; cursor: pointer; animation: fadein .5s var(--ease-out) both; }
 .sound-on[hidden] { display: none; }

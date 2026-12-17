@@ -307,15 +307,14 @@ window.SITE = {
           { src: 'assets/vinyl/back.webp', alt: 'Back cover: treehouse and track list' }] },
         { type: 'text', label: 'Typography',
           body: ['Two contrasting type styles carry the album’s duality. The hand-made, tactile treatment keeps the sleeve personal, as if the record speaks one to one.'] },
-        { type: 'swatches', label: '', items: ['#1F1828', '#CF436B', '#DBDDD7'] },
         { type: 'text', label: 'Image treatment',
           body: ['The portrait carries longing and anticipation; the treehouse, nostalgia and childhood. Both were halftoned and roughened for a vintage, intimate feel.'] },
         { type: 'media', cols: 2, ratio: '4/5', items: [
           { src: 'assets/vinyl/mockup.webp', alt: 'Sleeves with records' },
           { src: 'assets/vinyl/in-hand.webp', alt: 'Sleeve held in front of a face' }] },
-        { type: 'media', cols: 2, ratio: '4/5', items: [
-          { src: 'assets/vinyl/lettering.webp', alt: 'Hand-lettered album title' },
-          { src: 'assets/vinyl/video.mp4', poster: 'assets/vinyl/video-poster.webp', alt: 'Video: unboxing the record' }] }
+        { type: 'media', cols: 1, width: '62%', items: [
+          { src: 'assets/vinyl/lettering.webp', alt: 'Hand-lettered album title' }] },
+        { type: 'film', src: 'assets/vinyl/process.mp4', poster: 'assets/vinyl/process-poster.webp', ratio: '9/16', width: '46%', title: 'Process', text: 'From print and lettering to the finished sleeve.' }
       ]
     },
     /* ───────────────────────── 5. LEBANON (photo sequence) ───────────────────────── */

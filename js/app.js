@@ -252,7 +252,7 @@
       }
       if (b.type === 'sub') return `<h3 class="sub${b.arrow ? ' arrow' : ''}">${b.arrow ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>' : ''}${esc(b.text)}</h3>`;   /* a small heading between images */
       if (b.type === 'film') {
-        return `<figure class="film"><div class="m" style="aspect-ratio:${esc(b.ratio || '16/9')}"><video controls muted loop playsinline preload="none"${b.poster ? ` poster="${esc(b.poster)}"` : ''} aria-label="${esc(b.title || 'Video')}"><source src="${esc(b.src)}" type="video/mp4"></video></div>
+        return `<figure class="film"${b.width ? ` style="width:${esc(b.width)};margin-inline:auto"` : ''}><div class="m" style="aspect-ratio:${esc(b.ratio || '16/9')}"><video controls muted loop playsinline preload="none"${b.poster ? ` poster="${esc(b.poster)}"` : ''} aria-label="${esc(b.title || 'Video')}"><source src="${esc(b.src)}" type="video/mp4"></video></div>
           <figcaption><span class="lbl">${esc(b.title || '')}</span><p>${esc(b.text || '')}</p></figcaption></figure>`;
       }
       if (b.type === 'sequence') {
