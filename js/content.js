@@ -313,7 +313,7 @@ window.SITE = {
           { src: 'assets/vinyl/mockup.webp', alt: 'Sleeves with records' },
           { src: 'assets/vinyl/in-hand.webp', alt: 'Sleeve held in front of a face' }] },
         /* an image and a film side by side, at the same height */
-        { type: 'pair',
+        { type: 'pair', filmFirst: true,
           image: { src: 'assets/vinyl/lettering.webp', alt: 'Hand-lettered album title', ratio: [1, 1] },
           film: { src: 'assets/vinyl/process.mp4', poster: 'assets/vinyl/process-poster.webp', ratio: [9, 16], title: 'Process', text: 'From print and lettering to the finished sleeve.' } }
       ]
