@@ -485,7 +485,8 @@ body.dark ::selection { background: var(--page-fg); color: var(--page-bg); }
 html.has-cur, html.has-cur * { cursor: none !important; }
 #cur { position: fixed; left: 0; top: 0; z-index: 2147483647; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--accent); pointer-events: none; opacity: 0; transition: opacity .2s, width .3s var(--ease-out), height .3s var(--ease-out), margin .3s var(--ease-out); will-change: transform; }
 #cur.on { opacity: 1; }
-#cur.big { width: 44px; height: 44px; margin: -22px 0 0 -22px; background: #fff; mix-blend-mode: difference; }   /* over links it inverts what is under it */
+#cur.inv, #cur.big { background: #fff; mix-blend-mode: difference; }   /* over text, pictures and links it inverts what is under it */
+#cur.big { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
 
 /* ── Tablet and phone ──────────────────────────────────────────────────── */
 @media (max-width: 991px) {

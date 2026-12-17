@@ -536,7 +536,16 @@
       c.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
       raf = Math.abs(mx - x) + Math.abs(my - y) > .2 ? requestAnimationFrame(step) : 0;
     };
-    const check = el => c.classList.toggle('big', !!el?.closest?.(HOV) && !el.closest('.row'));
+    /* over text or pictures the dot inverts what is under it; over empty space it is red */
+    const onContent = el => {
+      if (!el || el.nodeType !== 1) return false;
+      if (el.matches('img, video, svg, svg *, canvas, picture')) return true;
+      return [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+    };
+    const check = el => {
+      c.classList.toggle('big', !!el?.closest?.(HOV) && !el.closest('.row'));
+      c.classList.toggle('inv', onContent(el));
+    };
     addEventListener('mousemove', e => {
       if (mx < 0) { x = e.clientX; y = e.clientY; }
       mx = e.clientX; my = e.clientY; c.classList.add('on'); check(e.target);

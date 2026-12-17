@@ -358,7 +358,7 @@ window.SITE = {
     },
     {
       id: 'playground',
-      bg: '#5B3CC4', fg: '#F3F0FF',   /* optional: this page's own background and text colour */
+      bg: '#0D0D0D', fg: '#EDEDED',   /* optional: this page's own background and text colour */
       title: 'Playground',
       category: 'Creative Experiments',
       year: '',
