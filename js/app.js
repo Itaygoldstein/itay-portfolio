@@ -331,7 +331,8 @@
       </aside>
       <div class="p-main">${(p.blocks || []).map(block).join('')}</div>
     </article>
-    ${ps.length > 1 ? `<nav class="pn" aria-label="Previous and next project">${pnBtn(prev, 'prev')}${pnBtn(next, 'next')}</nav>` : ''}`;
+    ${ps.length > 1 ? `<nav class="pn" aria-label="Previous and next project">${pnBtn(prev, 'prev')}${pnBtn(next, 'next')}</nav>` : ''}
+    <p class="pn-all"><a href="#">All projects</a></p>`;
 
     revealOnScroll([...main.querySelectorAll('.p-main > *')], 110, 200);
     playOnView([...main.querySelectorAll('.stats, .flow, .jt, .duo, .tl, .ia, .ia2, .flows')]);
