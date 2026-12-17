@@ -182,7 +182,7 @@ window.SITE = {
       year: '2026',
       color: '#F05D28',
       ink: '#FFFFFF',
-      cover: 'assets/homie/cover-2.webp',
+      cover: 'assets/homie/cover-3.webp',
       coverAlt: 'Homie: Feel at home in your new neighbourhood, with app screens on phones',
       roles: ['UX research', 'UX/UI', 'Product design', 'Prototyping'],
       meta: [['Year', '2026'], ['Type', 'Mobile app']],
