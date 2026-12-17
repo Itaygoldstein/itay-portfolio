@@ -156,9 +156,17 @@
     d.className = 'lb'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
     const show = () => {
       const e = items[i];
+      const pad = n => String(n).padStart(2, '0');
       d.innerHTML = `<button class="lb-x" type="button" aria-label="Close">Close</button>
-        <figure>${e.video ? `<video src="${esc(e.video)}" poster="${esc(e.videoPoster || e.src)}" controls playsinline loop aria-label="${esc(e.title || 'Video')}"></video>` : `<img src="${esc(e.src)}" alt="${esc(e.alt || e.title || '')}">`}<figcaption><b>${esc(e.title || '')}</b>${[e.type, e.year].filter(Boolean).length ? ' ' + [e.type, e.year].filter(Boolean).map(esc).join(' · ') : ''}${e.text ? `<span>${esc(e.text)}</span>` : ''}</figcaption></figure>
-        ${items.length > 1 ? `<button class="lb-p" type="button" aria-label="Previous">←</button><button class="lb-n" type="button" aria-label="Next">→</button>` : ''}`;
+        <div class="lb-media">${e.video ? `<video src="${esc(e.video)}" poster="${esc(e.videoPoster || e.src)}" controls playsinline loop aria-label="${esc(e.title || 'Video')}"></video>` : `<img src="${esc(e.src)}" alt="${esc(e.alt || e.title || '')}">`}</div>
+        <div class="lb-info">
+          <div class="lb-meta">
+            <div class="lb-head"><div><span class="lbl">Title</span><h2 class="val">${esc(e.title || '')}</h2></div>${items.length > 1 ? `<div class="lb-count"><span class="lbl">No.</span><span class="val">${pad(i + 1)} / ${pad(items.length)}</span></div>` : ''}</div>
+            ${[e.type, e.year].filter(Boolean).length ? `<div><span class="lbl">Details</span><span class="val">${[e.type, e.year].filter(Boolean).map(esc).join(' · ')}</span></div>` : ''}
+          </div>
+          ${e.text ? `<p class="lb-text">${esc(e.text)}</p>` : ''}
+          ${items.length > 1 ? `<div class="lb-nav"><button class="lb-p" type="button">← Previous</button><button class="lb-n" type="button">Next →</button></div>` : ''}
+        </div>`;
       d.querySelector('.lb-x').onclick = close;
       const p = d.querySelector('.lb-p'), n = d.querySelector('.lb-n');
       if (p) { p.onclick = () => { i = (i - 1 + items.length) % items.length; show(); }; n.onclick = () => { i = (i + 1) % items.length; show(); }; }
