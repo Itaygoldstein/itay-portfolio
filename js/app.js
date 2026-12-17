@@ -68,7 +68,11 @@
     current = r;
     const proj = r.view === 'project' ? r.p : null;
     document.body.dataset.view = r.view;
-    document.body.classList.toggle('dark', !!(proj && proj.dark));
+    /* a project can set its own page colours (bg / fg) */
+    const tint = !!(proj && proj.bg);
+    document.body.classList.toggle('dark', tint);
+    root.style.setProperty('--page-bg', tint ? proj.bg : '#fff');
+    root.style.setProperty('--page-fg', tint ? (proj.fg || '#fff') : '#000');
     document.querySelectorAll('.nav [data-route]').forEach(a => {
       const on = a.dataset.route === r.view;
       a.classList.toggle('is-on', on);
@@ -546,6 +550,15 @@
 
   /* ── start ───────────────────────────────────────────────────────────── */
   document.querySelector('.skip').addEventListener('click', e => { e.preventDefault(); main.focus(); });
+  /* on touch screens a tapped row lights up in its colour first, like the hover on a computer */
+  document.addEventListener('click', e => {
+    const row = e.target.closest?.('a.row');
+    if (!row || fine.matches || reduce.matches || row.classList.contains('tapped') || e.metaKey || e.ctrlKey) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    row.classList.add('tapped');
+    setTimeout(() => { const id = row.dataset.id; if (CLEAN) nav(id); else location.hash = id; }, 320);
+  }, true);
+
   /* move between pages without reloading */
   function nav(id) {
     if (!CLEAN) { location.hash = id; return; }

@@ -66,10 +66,9 @@ window.SITE = {
     portrait: 'assets/about/polaroid.webp',
     portraitAlt: 'Polaroid of Itay Goldstein smiling on a sunny balcony, a yellow building behind him',
     paragraphs: [
-      'Hi, I’m Itay.',
-      'A visual communication designer studying at Shenkar, working across product design, UX/UI, branding and visual identity.',
-      'I connect research with hands-on studio work, turning an idea, a historical moment or an everyday problem into something people can use.',
-      'Working on something? Let’s talk.'
+      'Hey, I’m Itay!',
+      'A designer, curious thinker, and a big fan of making things. I study Visual Communication at Shenkar, exploring the intersection of design, technology, and everyday life. I love good typography, unexpected ideas, and creative experimentation. I design things, question things, occasionally overthink things, and enjoy turning random ideas into something worth sharing.',
+      'Let’s make something cool together. Get in touch!'
     ],
     /* Contact rows under the text: [label, shown text, link] */
     contact: [
@@ -358,19 +357,19 @@ window.SITE = {
       ]
     },
     {
-      id: 'posters',
-      dark: true,   /* this page uses a black background */
-      title: 'Posters',
-      category: 'Poster design',
+      id: 'playground',
+      bg: '#5B3CC4', fg: '#F3F0FF',   /* optional: this page's own background and text colour */
+      title: 'Playground',
+      category: 'Creative Experiments',
       year: '',
       order: 7,
       visible: true,
-      color: '#FDD43A',
-      ink: '#000000',
+      color: '#5B3CC4',
+      ink: '#FFFFFF',
       cover: 'assets/posters/water-towers.webp',
       /* optional: on the homepage these swap one after another while the row is hovered */
       previews: ['assets/posters/water-towers-sm.webp', 'assets/posters/jabalia-sm.webp', 'assets/posters/october-700-sm.webp', 'assets/posters/sof-sof-sm.webp', 'assets/posters/screen-prints-sm.webp'],
-      summary: 'A series of posters.',
+      summary: 'Posters, prints and other creative experiments.',
       intro: 'Click a poster to see it larger, with a line about it.',
       roles: ['Poster design', 'Typography'],
       meta: [['Year', '']],
