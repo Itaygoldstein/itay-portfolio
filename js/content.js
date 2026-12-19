@@ -63,7 +63,7 @@ window.SITE = {
   ],
 
   about: {
-    portrait: 'assets/about/polaroid.webp',
+    portrait: 'assets/about/itay.webp',
     portraitAlt: 'Polaroid of Itay Goldstein smiling on a sunny balcony, a yellow building behind him',
     paragraphs: [
       'Hey, I’m Itay!',
@@ -248,11 +248,11 @@ window.SITE = {
       id: 'event-identity',
       order: 3,
       visible: true,
-      title: 'Event Identity System',
+      title: 'Exile, Return, and Identity',
       category: 'Visual identity',
       year: '2025',
       color: '#E8352B',
-      ink: '#000000',
+      ink: '#FFFFFF',
       cover: 'assets/event-identity/cover.webp',
       coverAlt: 'The event poster in a street light box, with a cyclist passing',
       roles: ['Visual identity', 'Poster', 'Book design', 'Editorial', 'Image treatment'],
@@ -292,8 +292,8 @@ window.SITE = {
       title: 'Vinyl Record Design',
       category: 'Branding',
       year: '2025',
-      color: '#1F1828',
-      ink: '#DBDDD7',
+      color: '#672C45',
+      ink: '#FFFFFF',
       cover: 'assets/vinyl/cover.webp',
       coverAlt: 'Hands flipping through records, the Achshav Torcha sleeve among them',
       roles: ['Typography', 'Hand lettering', 'Packaging', 'Image treatment'],
@@ -302,20 +302,20 @@ window.SITE = {
       intro: 'Front and back cover, lyrics insert and labels. Hand lettering, printed layers and ink smudges in place of digital precision.',
       blocks: [
         { type: 'media', cols: 1, items: [{ src: 'assets/vinyl/cover.webp', alt: 'Record sleeve in a record shop crate' }] },
-        { type: 'media', cols: 2, items: [
-          { src: 'assets/vinyl/front.webp', alt: 'Front cover: halftone close-up of the artist’s eye' },
-          { src: 'assets/vinyl/back.webp', alt: 'Back cover: treehouse and track list' }] },
         { type: 'text', label: 'Typography',
           body: ['Two contrasting type styles carry the album’s duality. The hand-made, tactile treatment keeps the sleeve personal, as if the record speaks one to one.'] },
         { type: 'text', label: 'Image treatment',
           body: ['The portrait carries longing and anticipation; the treehouse, nostalgia and childhood. Both were halftoned and roughened for a vintage, intimate feel.'] },
+        { type: 'media', cols: 2, items: [
+          { src: 'assets/vinyl/front.webp', alt: 'Front cover: halftone close-up of the artist’s eye' },
+          { src: 'assets/vinyl/back.webp', alt: 'Back cover: treehouse and track list' }] },
         { type: 'media', cols: 2, ratio: '4/5', items: [
           { src: 'assets/vinyl/mockup.webp', alt: 'Sleeves with records' },
           { src: 'assets/vinyl/in-hand.webp', alt: 'Sleeve held in front of a face' }] },
         /* an image and a film side by side, at the same height */
         { type: 'pair', filmFirst: true,
           image: { src: 'assets/vinyl/lettering.webp', alt: 'Hand-lettered album title', ratio: [1, 1] },
-          film: { src: 'assets/vinyl/process.mp4', poster: 'assets/vinyl/process-poster.webp', ratio: [9, 16], title: 'Process', text: 'From print and lettering to the finished sleeve.' } }
+          film: { src: 'assets/vinyl/process.mp4', poster: 'assets/vinyl/process-poster.webp', ratio: [9, 16] } }
       ]
     },
     /* ───────────────────────── 5. LEBANON (photo sequence) ───────────────────────── */
@@ -327,7 +327,7 @@ window.SITE = {
       category: 'Photography',
       year: '2026',
       color: '#121212',
-      ink: '#EDEDE8',
+      ink: '#FFFFFF',
       cover: 'assets/lebanon/cover.webp',
       coverAlt: 'Silhouette of a soldier beside an off-road vehicle on a dirt slope, black and white',
       roles: ['Photography', 'Editing', 'Layout', 'Typography'],
@@ -358,29 +358,59 @@ window.SITE = {
     },
     {
       id: 'playground',
-      bg: '#0D0D0D', fg: '#EDEDED',   /* optional: this page's own background and text colour */
       title: 'Playground',
       category: 'Creative Experiments',
       year: '',
       order: 7,
       visible: true,
-      color: '#5B3CC4',
+      color: '#E86E42',
+      /* optional: a soft moving gradient instead of one colour when the row is hovered */
+      gradient: 'linear-gradient(100deg, #4d75bc 0%, #8b86a3 14%, #cb887e 26%, #e86e42 40%, #ee8a4f 55%, #e86e42 70%, #cb887e 82%, #8b86a3 91%, #4d75bc 100%)',
       ink: '#FFFFFF',
       cover: 'assets/posters/water-towers.webp',
       /* optional: on the homepage these swap one after another while the row is hovered */
-      previews: ['assets/posters/water-towers-sm.webp', 'assets/posters/jabalia-sm.webp', 'assets/posters/october-700-sm.webp', 'assets/posters/sof-sof-sm.webp', 'assets/posters/screen-prints-sm.webp'],
+      previews: ['assets/posters/water-towers-sm.webp', 'assets/posters/jabalia-sm.webp', 'assets/posters/october-700-sm.webp', 'assets/posters/sof-sof-sm.webp', 'assets/posters/screen-prints-sm.webp', 'assets/playground/can-yellow-sm.webp', 'assets/playground/building-sm.webp', 'assets/playground/bauhaus-sm.webp', 'assets/playground/cactus-sm.webp', 'assets/playground/creatures-sm.webp', 'assets/playground/drawing-sm.webp', 'assets/playground/newspaper-2-sm.webp', 'assets/playground/asfur-1-sm.webp'],
       summary: 'Posters, prints and other creative experiments.',
       intro: 'Click a poster to see it larger, with a line about it.',
       roles: ['Poster design', 'Typography'],
       meta: [['Year', '']],
-      blocks: [
-        { type: 'posters', items: [
-          { src: 'assets/posters/water-towers.webp', thumb: 'assets/posters/water-towers-sm.webp', title: 'Settlement Towers', alt: 'Sepia photographs of nine water towers, each traced in thick black marker, with handwritten Hebrew place names and arrows around the grid', text: 'A poster showcasing the settlement towers in the moshavim of my regional council, created using a combination of photography, illustration and typography.' },
-          { src: 'assets/posters/jabalia.webp', thumb: 'assets/posters/jabalia-sm.webp', title: 'The Exit from Jabalia', alt: 'Vertical white Hebrew headline over a blue sky and destroyed buildings, with a short Hebrew text and the date 29.05.2024', text: 'A photograph I took during my second reserve duty, on the way out of Jabalia. The work reflects on the emotional and physical tension of that moment, using typography to echo the silence, exhaustion and fragility embedded in the scene.' },
-          { src: 'assets/posters/october-700.webp', thumb: 'assets/posters/october-700-sm.webp', title: '700 October', alt: 'Black poster with the Hebrew words "700 in October" in the centre, 699 fading above and 701 below', text: 'A poster for the 700th day of the war, as the count of the hostages in Gaza keeps going and does not end.' },
-          { src: 'assets/posters/sof-sof.webp', thumb: 'assets/posters/sof-sof-sm.webp', title: 'Finally', alt: 'The Hebrew words "sof sof" (finally) written twice in yellow ribbons on white', text: 'A poster expressing the emotional moment of finally bringing the hostages home, portraying the expression “Finally” in Hebrew.' },
-          { src: 'assets/posters/screen-prints.webp', thumb: 'assets/posters/screen-prints-sm.webp', video: 'assets/posters/screen-prints.mp4', videoPoster: 'assets/posters/screen-prints-poster.webp', title: 'Screen prints', alt: 'Screen-printed poster of everyday Israeli icons, a chair, cactus, hamsa, falafel and the word chai, in blue on cream paper, on top of a stack of prints', text: 'Posters printed by hand in screen printing.' }] }
-      ]
+      /* a board you can drag and zoom: x / y place each work (m: [x, y] on phones), w is its width, r a small tilt in degrees */
+      canvas: {
+        notes: [{ x: 1580, y: 40, m: [620, -120], w: 230, r: 3, text: 'Posters, prints and other creative experiments.' }],
+        items: [
+        { src: 'assets/posters/water-towers.webp', thumb: 'assets/posters/water-towers-sm.webp', title: 'Settlement Towers', alt: 'Sepia photographs of nine water towers, each traced in thick black marker, with handwritten Hebrew place names and arrows around the grid', text: 'A poster showcasing the settlement towers in the moshavim of my regional council, created using a combination of photography, illustration and typography.', x: 0, y: 140, m: [0, 0], w: 440, r: -2 },
+        { src: 'assets/posters/jabalia.webp', thumb: 'assets/posters/jabalia-sm.webp', title: 'The Exit from Jabalia', alt: 'Vertical white Hebrew headline over a blue sky and destroyed buildings, with a short Hebrew text and the date 29.05.2024', text: 'A photograph I took during my second reserve duty, on the way out of Jabalia. The work reflects on the emotional and physical tension of that moment, using typography to echo the silence, exhaustion and fragility embedded in the scene.', x: 560, y: 0, m: [520, 80], w: 380, r: 1.5 },
+        { src: 'assets/posters/october-700.webp', thumb: 'assets/posters/october-700-sm.webp', title: '700 October', alt: 'Black poster with the Hebrew words "700 in October" in the centre, 699 fading above and 701 below', text: 'A poster for the 700th day of the war, as the count of the hostages in Gaza keeps going and does not end.', x: 1060, y: 170, m: [10, 690], w: 420, r: -1 },
+        { src: 'assets/posters/sof-sof.webp', thumb: 'assets/posters/sof-sof-sm.webp', title: 'Finally', alt: 'The Hebrew words "sof sof" (finally) written twice in yellow ribbons on white', text: 'A poster expressing the emotional moment of finally bringing the hostages home, portraying the expression “Finally” in Hebrew.', x: 260, y: 830, m: [520, 710], w: 400, r: 2 },
+        { src: 'assets/posters/screen-prints.webp', thumb: 'assets/posters/screen-prints-sm.webp', video: 'assets/posters/screen-prints.mp4', videoPoster: 'assets/posters/screen-prints-poster.webp', title: 'Screen prints', alt: 'Screen-printed poster of everyday Israeli icons, a chair, cactus, hamsa, falafel and the word chai, in blue on cream paper, on top of a stack of prints', text: 'Posters printed by hand in screen printing.', x: 820, y: 800, m: [500, 1320], w: 440, r: -1.5 },
+        { src: 'assets/playground/can-yellow.webp', thumb: 'assets/playground/can-yellow-sm.webp', title: 'Four Emotions', alt: 'A series of four cans and their patterns',
+          text: 'I created images for four emotions, joy, anger, sadness and indifference, and applied them to a real product: a series of cans.',
+          cols: 4, set: [
+            { src: 'assets/playground/can-yellow.webp', thumb: 'assets/playground/can-yellow-sm.webp', alt: 'Yellow can with a white four-petal mark' },
+            { src: 'assets/playground/can-red.webp', thumb: 'assets/playground/can-red-sm.webp', alt: 'Red can with a white geometric mark' },
+            { src: 'assets/playground/can-blue.webp', thumb: 'assets/playground/can-blue-sm.webp', alt: 'Pale blue can with two stacked half circles' },
+            { src: 'assets/playground/can-grey.webp', thumb: 'assets/playground/can-grey-sm.webp', alt: 'Grey can with a white leaf-like mark' },
+            { src: 'assets/playground/pattern-yellow.webp', thumb: 'assets/playground/pattern-yellow-sm.webp', alt: 'Yellow and orange geometric pattern' },
+            { src: 'assets/playground/pattern-red.webp', thumb: 'assets/playground/pattern-red-sm.webp', alt: 'Red geometric pattern of triangles and arcs' },
+            { src: 'assets/playground/pattern-blue.webp', thumb: 'assets/playground/pattern-blue-sm.webp', alt: 'Blue geometric pattern of circles and half circles' },
+            { src: 'assets/playground/pattern-grey.webp', thumb: 'assets/playground/pattern-grey-sm.webp', alt: 'Grey geometric pattern of stripes, circles and diamonds' }
+          ], x: 1580, y: 430, m: [30, 1330], w: 380, r: 2 },
+        { src: 'assets/playground/building.webp', thumb: 'assets/playground/building-sm.webp', title: 'Building Abstraction', alt: 'A tower reduced to flat red, white and black shapes on a red ground', text: 'Reducing a building to its essential shapes.', x: 1360, y: 1010, m: [540, 2010], w: 360, r: -1.5 },
+        { src: 'assets/playground/bauhaus.webp', thumb: 'assets/playground/bauhaus-sm.webp', video: 'assets/playground/bauhaus.mp4', videoPoster: 'assets/playground/bauhaus.webp', title: 'Bauhaus Gardening Tools', alt: 'Gardening tools drawn in red, yellow, blue and black geometric shapes under the word Bauhaus', text: 'Gardening tools inspired by the Bauhaus movement.', x: -440, y: 690, m: [70, 1930], w: 300, r: 1.5 },
+        { src: 'assets/playground/cactus.webp', thumb: 'assets/playground/cactus-sm.webp', title: 'Cactus', alt: 'Green cactus skin texture with pale yellow spines', text: 'Creating a texture.', x: -420, y: 40, m: [40, 2580], w: 340, r: -2 },
+        { src: 'assets/playground/creatures.webp', thumb: 'assets/playground/creatures-sm.webp', title: '40 Creatures', alt: 'A grater abstracted step by step into a grid of black and orange creature-like shapes', text: 'An abstraction process that grows into a family of 40 creatures.', x: 2080, y: 80, m: [520, 2580], w: 380, r: 1.5 },
+        { src: 'assets/playground/drawing.webp', thumb: 'assets/playground/drawing-sm.webp', title: 'Drawing', alt: 'Pencil sketch of a seated figure on an easel, with the model in the background', text: 'A drawing study.', x: 1790, y: 1040, m: [10, 3160], w: 340, r: -2 },
+        { src: 'assets/playground/newspaper-2.webp', thumb: 'assets/playground/newspaper-2-sm.webp', title: 'Pixelated Newspaper', alt: 'An open newspaper spread printed fully pixelated', text: 'A message exercise: a pixelated newspaper as the image of a cube without sides.', x: 2190, y: 700, m: [520, 3220], w: 380, r: 1 },
+        { src: 'assets/playground/asfur-1.webp', thumb: 'assets/playground/asfur-1-sm.webp', title: 'Asfur', alt: 'Three typographic posters for the series Asfur',
+          text: 'Typographic posters for the series Asfur.',
+          cols: 3, set: [
+            { src: 'assets/playground/asfur-1.webp', thumb: 'assets/playground/asfur-1-sm.webp', alt: 'Hebrew letters set in a loose grid on white' },
+            { src: 'assets/playground/asfur-2.webp', thumb: 'assets/playground/asfur-2-sm.webp', alt: 'The word Asfur in heavy black type at the foot of a white poster' },
+            { src: 'assets/playground/asfur-3.webp', thumb: 'assets/playground/asfur-3-sm.webp', alt: 'The words Es Pur in large brush-like black letters' }
+          ], x: -470, y: 1330, m: [260, 3800], w: 340, r: -1.5 }
+        ]
+      },
+      blocks: []
     },
     {
       id: 'motion',
@@ -390,7 +420,7 @@ window.SITE = {
       order: 5,
       visible: true,
       color: '#0EA504',
-      ink: '#000000',
+      ink: '#FFFFFF',
       cover: 'assets/motion/cover.webp',
       preview: 'assets/motion/preview-2.mp4',   /* optional: a short silent clip that plays on hover in the index */
       summary: 'Three short pieces of video and animation.',

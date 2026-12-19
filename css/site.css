@@ -533,7 +533,7 @@ html.has-cur, html.has-cur * { cursor: none !important; }
   .sw div { width: 64px; }
   .dia { padding-top: 56px; }
   .duo { padding-top: 50px; }
-  .foot-row { flex-direction: column; align-items: flex-start; padding: 34px 0 44px; }
+  .foot-row { flex-direction: column-reverse; align-items: flex-start; padding: 34px 0 44px; }   /* links first, then the name and copyright */
   .foot-links { gap: 12px 26px; }
   .arch-grid { columns: 1; }
   .lb { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; row-gap: 22px; padding: 56px 14px 24px; overflow: auto; }
@@ -543,3 +543,83 @@ html.has-cur, html.has-cur * { cursor: none !important; }
   .lb-info .val, .lb-text { font-size: 16px; line-height: 21px; }
 }
 @media (max-height: 640px) and (min-width: 992px) { .p-info { position: static; height: auto; padding-top: max(200px, 34vh); justify-content: flex-start; } }
+
+/* ── a softly moving gradient fill (Playground) ── */
+/* the colours glide along and gently bob up and down, like they are floating */
+.row.grad .fill, .pn-b.grad::before { background-size: 200vw 260%; animation: drift 16s linear infinite, bob 5s ease-in-out infinite alternate; }
+@keyframes drift { from { background-position-x: 0; } to { background-position-x: 200vw; } }
+@keyframes bob { from { background-position-y: 0%; } to { background-position-y: 100%; } }
+
+/* ── canvas page: a board of works you drag around, like Figma ── */
+body.is-canvas { overflow: hidden; overscroll-behavior: none; }
+body.is-canvas .foot { display: none; }
+.cv { position: fixed; inset: 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none;
+  background-color: var(--page-bg); background-image: radial-gradient(circle, color-mix(in srgb, var(--page-fg) 16%, transparent) 1px, transparent 1.3px); }
+.cv.dragging .cv-w { pointer-events: none; }
+.cv-world { position: absolute; left: 0; top: 0; width: 1px; height: 1px; transform-origin: 0 0; will-change: transform; }
+.cv-w { position: absolute; display: block; padding: 0; border: 0; background: color-mix(in srgb, var(--page-fg) 8%, transparent); transform: rotate(var(--r)); transition: opacity .5s ease, transform .6s var(--ease-out), box-shadow .4s ease;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--page-fg) 12%, transparent), 0 10px 34px rgba(0, 0, 0, .12); animation: cvin .9s var(--ease-out) backwards; animation-delay: calc(250ms + var(--i) * 90ms); }
+.cv-w img, .cv-w video { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.cv-w video { position: absolute; inset: 0; pointer-events: auto; background: #000; object-fit: contain; }
+.cv-w:hover { transform: rotate(0deg) scale(1.015); box-shadow: 0 0 0 1px color-mix(in srgb, var(--page-fg) 12%, transparent), 0 18px 50px rgba(0, 0, 0, .18); }
+.cv-w::after { content: ""; position: absolute; inset: -1px; outline: 1.5px solid transparent; transition: outline-color .3s; pointer-events: none; }
+.cv-w:hover::after, .cv-w.on::after { outline-color: #0d99ff; }   /* the blue frame Figma draws around a selection */
+.cv-w.has-video:not(.on)::before { content: "▶ Play"; position: absolute; right: 10px; bottom: 10px; z-index: 1; padding: 5px 9px; background: rgba(0, 0, 0, .6); color: #fff; font-size: 11px; }
+.cv-name { position: absolute; left: 0; bottom: 100%; padding-bottom: 7px; font-size: 13px; line-height: 1; white-space: nowrap; color: color-mix(in srgb, var(--page-fg) 55%, transparent); transition: color .3s; }
+.cv-w:hover .cv-name, .cv-w.on .cv-name { color: #0d99ff; }
+.cv.focus .cv-w:not(.on), .cv.focus .cv-note { opacity: .25; }
+.cv.focus .cv-w.on { transform: rotate(0deg); }
+.cv-note { position: absolute; padding: 18px 18px 26px; background: #fff1b8; color: #1a1a1a; font-size: 17px; line-height: 1.3; transform: rotate(var(--r)); box-shadow: 0 8px 24px rgba(0, 0, 0, .1); animation: cvin .9s var(--ease-out) .8s backwards; transition: opacity .5s ease; }
+@keyframes cvin { from { opacity: 0; translate: 0 40px; } to { opacity: 1; translate: 0 0; } }
+
+.cv-head { position: absolute; left: var(--pad); top: calc(var(--head) + 14px); pointer-events: none; }
+.cv-head .val { font-size: 18px; line-height: 28px; }
+.cv-hint { margin-top: 8px; font-size: 11px; opacity: .55; }
+.cv-zoom { position: absolute; right: var(--pad); top: calc(var(--head) + 14px); display: flex; align-items: center; background: color-mix(in srgb, var(--page-fg) 10%, var(--page-bg)); border-radius: 6px; font-size: 12px; }
+.cv-zoom button { border: 0; background: none; padding: 9px 12px; cursor: pointer; }
+.cv-zoom button:hover { color: #0d99ff; }
+.cv-pct { min-width: 44px; text-align: center; font-variant-numeric: tabular-nums; opacity: .7; }
+.cv-fit { border-left: 1px solid color-mix(in srgb, var(--page-fg) 18%, transparent) !important; }
+.cv-pn { position: absolute; left: 0; right: 0; bottom: 0; padding: 34px 0 22px; pointer-events: none; background: linear-gradient(to top, var(--page-bg) 62%, color-mix(in srgb, var(--page-bg) 0%, transparent)); }
+.cv-pn .pn { margin-top: 0; }
+.cv-pn .pn-all { margin-top: 16px; }
+.cv-pn a { pointer-events: auto; }
+.cv-pn .pn-b { box-shadow: 0 4px 18px rgba(0, 0, 0, .06); }
+
+.cv-card { position: absolute; right: var(--pad); top: calc(var(--head) + 70px); max-height: calc(100% - var(--head) - 140px); width: min(360px, 30vw); display: flex; flex-direction: column; gap: 22px; padding: 22px; background: color-mix(in srgb, var(--page-fg) 7%, var(--page-bg)); border-radius: 8px; overflow: auto; animation: cardin .5s var(--ease-out) both; }
+.cv-card[hidden] { display: none; }
+.cv-card .lb-head { display: flex; justify-content: space-between; gap: 20px; }
+.cv-card .lb-text { font-size: 14px; line-height: 1.45; }
+.cv-card .lb-nav { margin-top: 18px; display: flex; justify-content: space-between; }
+.cv-card button { border: 0; background: none; padding: 0; cursor: pointer; font-size: 13px; }
+.cv-card button:hover { color: #0d99ff; }
+.cv-x { align-self: flex-end; text-decoration: underline; text-underline-offset: 3px; }
+@keyframes cardin { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@media (max-width: 759px) {
+  .cv-head { top: calc(var(--head) + 4px); }
+  .cv-hint { max-width: 230px; }
+  .cv-zoom { top: calc(var(--head) + 2px); right: 12px; }
+  .cv-zoom .cv-pct { min-width: 36px; }
+  .cv-zoom button { padding: 8px 9px; }
+  .cv-pn { padding: 26px 0 14px; }
+  .cv { background-image: radial-gradient(circle, color-mix(in srgb, var(--page-fg) 9%, transparent) .8px, transparent 1.1px); }   /* softer dots on phones */
+  .cv-head, .cv-zoom { transition: opacity .3s; }
+  .cv.focus .cv-head, .cv.focus .cv-zoom { visibility: hidden; }
+  .cv.focus .cv-w:not(.on), .cv.focus .cv-note { opacity: .1; }
+  .cv-pn .pn-all { margin-top: 10px; }
+  .cv-card { left: 12px; right: 12px; top: auto; bottom: 12px; z-index: 3; width: auto; max-height: min(42%, 300px); padding: 18px; gap: 14px; z-index: 2; }
+  @keyframes cardin { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+}
+/* a series: a little pile on the board that spreads into a grid when opened */
+.cv-w.is-set { background: none; box-shadow: none; transition: opacity .5s ease, transform .6s var(--ease-out), left .8s var(--ease-out), top .8s var(--ease-out), width .8s var(--ease-out), height .8s var(--ease-out); }
+.cv-w.is-set::after { display: none; }
+.cv-stack { position: absolute; left: 0; top: 0; width: var(--sw); height: var(--sh); }
+.cv-w .cv-si { position: absolute; left: 0; top: 0; width: var(--sw); height: var(--sh); object-fit: cover; rotate: var(--rot); translate: var(--dx) var(--dy);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .06), 0 8px 26px rgba(0, 0, 0, .12); transition: transform .8s var(--ease-out), rotate .8s var(--ease-out), translate .8s var(--ease-out), opacity .5s ease; }
+@media (hover: hover) {   /* only with a real mouse: on phones a tap leaves hover stuck on */
+  .cv-w.is-set:hover .cv-si:nth-child(2) { rotate: 7deg; }
+  .cv-w.is-set:hover .cv-si:nth-child(3) { rotate: -8deg; }
+}
+.cv-w.spread .cv-si { rotate: 0deg !important; translate: 0 0 !important; }   /* opened, every picture sits straight */
+.cv-w.is-set.on .cv-si { outline: 1.5px solid #0d99ff; outline-offset: 0; }
+.cv-w.on { z-index: 5; }

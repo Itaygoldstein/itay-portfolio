@@ -98,7 +98,7 @@
   }
 
   /* ── homepage: the index ─────────────────────────────────────────────── */
-  const rowHTML = (p, i, label = ['Project', 'Category', 'Year'], extra = '') => `<a class="row${darkInk(p.ink) ? ' dark' : ''}${extra}" href="${esc(href(p.id))}" data-id="${esc(p.id)}" style="--c:${esc(p.color)};--ink:${esc(p.ink)}" aria-label="${esc(p.title)}, ${esc(p.category)}${p.year ? ', ' + esc(p.year) : ''}">
+  const rowHTML = (p, i, label = ['Project', 'Category', 'Year'], extra = '') => `<a class="row${darkInk(p.ink) ? ' dark' : ''}${p.gradient ? ' grad' : ''}${extra}" href="${esc(href(p.id))}" data-id="${esc(p.id)}" style="--c:${esc(p.gradient || p.color)};--ink:${esc(p.ink)}" aria-label="${esc(p.title)}, ${esc(p.category)}${p.year ? ', ' + esc(p.year) : ''}">
       <span class="fill" aria-hidden="true"></span>
       ${cell(label[0], p.title, 300 + i * 70)}${cell(label[1], p.category, 330 + i * 70)}${cell(label[2], p.year || '—', 360 + i * 70)}</a>`;
 
@@ -122,6 +122,7 @@
         : `<img src="${esc(p.cover)}" alt="" data-id="${esc(p.id)}" decoding="async">`;
     }).join('');
     const imgs = [...peek.children];
+    imgs.forEach(im => im.dataset.cycle?.split('|').forEach(u => { new Image().src = u; }));   /* fetch the swapping pictures early so none flashes empty */
     let tx = innerWidth / 2, ty = innerHeight / 2, x = tx, y = ty, raf = 0, on = null;
     const step = () => {
       x += (tx - x) * (reduce.matches ? 1 : .16); y += (ty - y) * (reduce.matches ? 1 : .16);
@@ -210,7 +211,7 @@
 
   /* ── project page: images on the left, the details stay put on the right ── */
   /* the two coloured buttons at the end of a project: previous on the left, next on the right */
-  const pnBtn = (p, dir) => `<a class="pn-b ${dir}" href="${esc(href(p.id))}" data-id="${esc(p.id)}" style="--c:${esc(p.color)};--ink:${esc(p.ink)}">
+  const pnBtn = (p, dir) => `<a class="pn-b ${dir}${p.gradient ? ' grad' : ''}" href="${esc(href(p.id))}" data-id="${esc(p.id)}" style="--c:${esc(p.gradient || p.color)};--ink:${esc(p.ink)}">
       <span class="lbl">${dir === 'next' ? 'Next project' : 'Previous project'}</span>
       <span class="pn-t"><span class="pn-a" aria-hidden="true">${dir === 'next' ? '→' : '←'}</span><span class="val">${esc(p.title)}</span></span>
       <span class="pn-m">${esc(p.category)}${p.year ? ' · ' + esc(p.year) : ''}</span></a>`;
@@ -218,6 +219,7 @@
   function renderProject(p) {
     const ps = list(), i = ps.indexOf(p);
     const prev = ps[(i - 1 + ps.length) % ps.length], next = ps[(i + 1) % ps.length];
+    if (p.canvas) return renderCanvas(p, prev, next);
     const facts = (p.meta || []).filter(m => m[1] && m[0] !== 'Year');
     let firstImg = true;
 
@@ -387,6 +389,245 @@
     };
     addEventListener('keydown', keys);
     cleanup.push(() => removeEventListener('keydown', keys));
+  }
+
+  /* ── canvas page: works spread out on a big board you can drag and zoom, like Figma ── */
+  function renderCanvas(p, prev, next) {
+    const items = p.canvas.items || [], notes = p.canvas.notes || [];
+    const pad2 = n => String(n).padStart(2, '0');
+    const size = it => { const z = SZ[it.src]; return z ? it.w * z[1] / z[0] : it.w * 4 / 3; };
+    /* a series (set) lies on the board as a small pile, cover on top; opened, it spreads into a grid */
+    const PILE = [[0, 0, 0], [4, 14, -10], [-5, -12, 8], [7, 18, 12]];
+    const stack = it => `<span class="cv-stack">${it.set.map((m, j) => { const [r, dx, dy] = PILE[j] || PILE[3];
+      return `<img class="cv-si" style="--rot:${r}deg;--dx:${dx}px;--dy:${dy}px;z-index:${it.set.length - j};opacity:${j < 4 ? 1 : 0}" src="${esc(m.thumb || m.src)}" alt="${esc(m.alt || '')}" decoding="async" draggable="false">`; }).join('')}</span>`;
+    document.body.classList.add('is-canvas');
+    main.classList.remove('in-roll');
+    main.innerHTML = `<section class="cv" aria-labelledby="ptitle">
+      <div class="cv-world">
+        ${notes.map(n => `<p class="cv-note" style="left:${n.x}px;top:${n.y}px;width:${n.w || 220}px;--r:${n.r || 0}deg">${esc(n.text)}</p>`).join('')}
+        ${items.map((it, k) => `<button type="button" class="cv-w${it.video ? ' has-video' : ''}${it.set ? ' is-set' : ''}" data-k="${k}" style="left:${it.x}px;top:${it.y}px;width:${it.w}px;height:${size(it).toFixed(0)}px;--sw:${it.w}px;--sh:${size(it).toFixed(0)}px;--r:${it.r || 0}deg;--i:${k}" aria-label="Open ${esc(it.title)}">
+          <span class="cv-name">${esc(it.title)}</span>${it.set ? stack(it) : `<img src="${esc(it.thumb || it.src)}" alt="${esc(it.alt || it.title)}" decoding="async" draggable="false">`}</button>`).join('')}
+      </div>
+      <div class="cv-head">
+        <span class="mk lbl"><span style="--d:200ms">${esc(p.category)}</span></span>
+        <h1 class="mk val" id="ptitle"><span style="--d:260ms">${esc(p.title)}</span></h1>
+        <p class="cv-hint enter-i" style="--d:500ms">${fine.matches ? 'Drag to look around · Scroll to move, ⌘/Ctrl + scroll to zoom · Click a work to open it' : 'Drag to look around · Pinch to zoom · Tap a work to open it'}</p>
+      </div>
+      <div class="cv-zoom enter-i" style="--d:600ms"><button type="button" class="cv-out" aria-label="Zoom out">−</button><span class="cv-pct" aria-live="polite">100%</span><button type="button" class="cv-in" aria-label="Zoom in">+</button><button type="button" class="cv-fit">Fit</button></div>
+      <aside class="cv-card" aria-live="polite" hidden></aside>
+      <div class="cv-pn enter-i" style="--d:650ms">   <!-- the same buttons as at the end of every project -->
+        <nav class="pn" aria-label="Previous and next project">${pnBtn(prev, 'prev')}${pnBtn(next, 'next')}</nav>
+        <p class="pn-all"><a href="${href('')}">All projects</a></p>
+      </div>
+    </section>`;
+    requestAnimationFrame(() => main.classList.add('in-roll'));
+    wirePeek([...main.querySelectorAll('.cv .pn-b')]);
+
+    const cv = main.querySelector('.cv'), world = cv.querySelector('.cv-world'), card = cv.querySelector('.cv-card');
+    const ws = [...world.querySelectorAll('.cv-w')], pct = cv.querySelector('.cv-pct');
+    const cam = { x: 0, y: 0, s: 1 };
+    const MIN = .12, MAX = 3;
+    let anim = 0, focus = -1;
+    const apply = () => {
+      world.style.transform = `translate3d(${cam.x.toFixed(2)}px,${cam.y.toFixed(2)}px,0) scale(${cam.s.toFixed(4)})`;
+      const g = 26 * cam.s;   /* the dotted grid moves with the board */
+      cv.style.backgroundSize = `${g}px ${g}px`;
+      cv.style.backgroundPosition = `${cam.x.toFixed(1)}px ${cam.y.toFixed(1)}px`;
+      pct.textContent = Math.round(cam.s * 100) + '%';
+    };
+    const stop = () => { cancelAnimationFrame(anim); anim = 0; };
+    const fly = (t, ms = 900) => {   /* glide the camera to a new place */
+      stop();
+      if (reduce.matches) { Object.assign(cam, t); apply(); return; }
+      const f = { ...cam }, t0 = performance.now();
+      const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      const tick = now => {
+        const k = ease(Math.min(1, (now - t0) / ms));
+        cam.x = f.x + (t.x - f.x) * k; cam.y = f.y + (t.y - f.y) * k; cam.s = f.s + (t.s - f.s) * k;
+        apply(); anim = k < 1 ? requestAnimationFrame(tick) : 0;
+      };
+      anim = requestAnimationFrame(tick);
+    };
+    const zoomAt = (s, px, py) => {   /* zoom keeping the point under the pointer still */
+      s = clamp(s, MIN, MAX);
+      cam.x = px - (px - cam.x) * s / cam.s; cam.y = py - (py - cam.y) * s / cam.s; cam.s = s; apply();
+    };
+    /* the free part of the screen, leaving room for the title, buttons and the open card */
+    const area = () => {
+      const W = cv.clientWidth, H = cv.clientHeight, small = W < 760;
+      const open = focus >= 0;
+      if (small && open) return { l: 12, t: 74, r: W - 12, b: H - card.offsetHeight - 30 };   /* phone, a work open: use all the room above its card */
+      const top = small ? 150 : 140, bottom = cv.querySelector('.cv-pn').offsetHeight + 30;
+      const side = open && !small ? Math.min(400, W * .32) : 0;
+      return { l: small ? 16 : 40, t: top, r: W - (small ? 16 : 40) - side, b: H - bottom };
+    };
+    const frame = (x0, y0, x1, y1, maxS = 1) => {
+      const a = area(), s = clamp(Math.min((a.r - a.l) / (x1 - x0), (a.b - a.t) / (y1 - y0), maxS), MIN, MAX);
+      return { s, x: (a.l + a.r) / 2 - (x0 + x1) / 2 * s, y: (a.t + a.b) / 2 - (y0 + y1) / 2 * s };
+    };
+    const bounds = () => {
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      const add = (x, y, w, h) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y - 30); x1 = Math.max(x1, x + w); y1 = Math.max(y1, y + h); };
+      items.forEach((it, k) => { const [x, y] = base(k); add(x, y, it.w, size(it)); });   /* where things rest, not where they are mid-move */
+      world.querySelectorAll('.cv-note').forEach(el => add(el.offsetLeft, el.offsetTop, el.offsetWidth, el.offsetHeight));
+      return [x0, y0, x1, y1];
+    };
+    const fit = ms => fly(frame(...bounds(), 1), ms);
+
+    const GAP = 24;
+    const spread = (el, it) => {   /* lay a series out as a grid, centred where the pile was */
+      const n = it.set.length, cols = it.cols || 4, rows = Math.ceil(n / cols);
+      const at = j => [j % cols, Math.floor(j / cols)];
+      const k = +el.dataset.k, [bx, by] = base(k), w = it.w, h = size(it);
+      const W = cols * w + (cols - 1) * GAP, H = rows * h + (rows - 1) * GAP;
+      const L = bx + w / 2 - W / 2, T = by + h / 2 - H / 2;
+      Object.assign(el.style, { left: L + 'px', top: T + 'px', width: W + 'px', height: H + 'px' });
+      el.classList.add('spread');
+      el.querySelectorAll('.cv-si').forEach((im, j) => {
+        const [c, r] = at(j);
+        im.style.transform = `translate(${c * (w + GAP)}px, ${r * (h + GAP)}px)`;
+        im.style.opacity = 1;
+        const m = it.set[j];
+        if (m.thumb && !im.dataset.full) { im.dataset.full = 1; const f = new Image(); f.src = m.src; f.decode().then(() => { im.src = m.src; }).catch(() => {}); }
+      });
+      return [L, T, W, H];
+    };
+    const unspread = (el, it) => {
+      if (!el.classList.contains('spread')) return;
+      const [bx, by] = base(+el.dataset.k);
+      Object.assign(el.style, { left: bx + 'px', top: by + 'px', width: it.w + 'px', height: size(it).toFixed(0) + 'px' });
+      el.classList.remove('spread');
+      el.querySelectorAll('.cv-si').forEach((im, j) => { im.style.transform = ''; im.style.opacity = j < 4 ? 1 : 0; });
+    };
+    const unfilm = (w, j) => {
+      if (items[j].set) unspread(w, items[j]); const v = w.querySelector('video'); if (v) { v.pause(); v.remove(); w.style.height = size(items[j]).toFixed(0) + 'px'; } };
+    /* opening one work: the board glides to it, the rest dim, its details slide in */
+    const open = k => {
+      focus = k;
+      const it = items[k], el = ws[k];
+      ws.forEach((w, j) => { w.classList.toggle('on', j === k); if (j !== k) unfilm(w, j); });
+      cv.classList.add('focus');
+      card.hidden = false;
+      card.innerHTML = `<button class="cv-x" type="button">Close</button>
+        <div class="lb-head"><div><span class="lbl">Title</span><h2 class="val">${esc(it.title)}</h2></div><div class="lb-count"><span class="lbl">No.</span><span class="val">${pad2(k + 1)} / ${pad2(items.length)}</span></div></div>
+        ${it.text ? `<p class="lb-text">${esc(it.text)}</p>` : ''}
+        <div class="lb-nav"><button class="cv-p" type="button">← Previous</button><button class="cv-n" type="button">Next →</button></div>`;
+      card.querySelector('.cv-x').onclick = close;
+      card.querySelector('.cv-p').onclick = () => open((k - 1 + items.length) % items.length);
+      card.querySelector('.cv-n').onclick = () => open((k + 1) % items.length);
+      const im = it.set ? null : el.querySelector('img');   /* the sharp, full-size picture replaces the small one */
+      if (im && it.thumb && !im.dataset.full) { im.dataset.full = 1; const f = new Image(); f.src = it.src; f.decode().then(() => { im.src = it.src; }).catch(() => {}); }
+      if (it.video) {   /* a work with a film plays it in place, with sound if the browser allows */
+        let v = el.querySelector('video');
+        if (!v) {
+          v = document.createElement('video');
+          Object.assign(v, { src: it.video, poster: it.videoPoster || it.src, loop: true, playsInline: true, controls: true });
+          v.addEventListener('pointerdown', e => e.stopPropagation());
+          el.appendChild(v);
+        }
+        /* while the film plays, the frame takes the film's own shape, so there are no black bars */
+        const vz = SZ[it.videoPoster];
+        if (vz) el.style.height = (el.offsetWidth * vz[1] / vz[0]).toFixed(0) + 'px';
+        v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+      }
+      if (it.set) { const [L, T, W, H] = spread(el, it); fly(frame(L, T - 26, L + W, T + H, 1.4)); return; }
+      const x0 = el.offsetLeft, y0 = el.offsetTop - 26;
+      fly(frame(x0, y0, x0 + el.offsetWidth, y0 + parseFloat(el.style.height) + 26, 2));
+    };
+    function close() {
+      if (focus < 0) return;
+      focus = -1; cv.classList.remove('focus'); card.hidden = true;
+      ws.forEach((w, j) => { w.classList.remove('on'); unfilm(w, j); });
+      start(800);
+    }
+
+    /* dragging, pinching and scrolling */
+    const pts = new Map();
+    let moved = 0, last = null, pinch = null;
+    cv.addEventListener('pointerdown', e => {
+      if (e.target.closest('.cv-zoom, .cv-card, .cv-pn, .cv-head a, video')) return;
+      stop(); pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size === 1) { moved = 0; last = { x: e.clientX, y: e.clientY }; }
+      if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), s: cam.s }; }
+    });
+    cv.addEventListener('pointermove', e => {
+      if (!pts.has(e.pointerId)) return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      const r = cv.getBoundingClientRect();
+      if (pts.size >= 2 && pinch) {
+        const [a, b] = [...pts.values()];
+        zoomAt(pinch.s * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top);
+        moved = 99; cv.classList.add('dragging'); return;
+      }
+      const dx = e.clientX - last.x, dy = e.clientY - last.y;
+      last = { x: e.clientX, y: e.clientY }; moved += Math.abs(dx) + Math.abs(dy);
+      if (moved > 4) {   /* only now does it count as a drag (so a plain click still opens a work) */
+        if (!cv.classList.contains('dragging')) { cv.classList.add('dragging'); try { cv.setPointerCapture(e.pointerId); } catch {} }
+        cam.x += dx; cam.y += dy; apply();
+      }
+    });
+    const up = e => {
+      if (!pts.has(e.pointerId)) return;
+      pts.delete(e.pointerId);
+      if (pts.size < 2) pinch = null;
+      if (pts.size === 1) last = { ...[...pts.values()][0] };
+      if (!pts.size) setTimeout(() => cv.classList.remove('dragging'), 0);
+    };
+    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+    cv.addEventListener('click', e => {
+      if (!e.target.isConnected) return;   /* a button inside the card that was just redrawn */
+      if (moved > 4) { moved = 0; return; }
+      const w = e.target.closest('.cv-w');
+      if (w) { if (+w.dataset.k !== focus) open(+w.dataset.k); return; }
+      if (!e.target.closest('.cv-zoom, .cv-card, .cv-pn, .cv-head')) close();
+    });
+    cv.addEventListener('wheel', e => {
+      if (e.target.closest('.cv-card')) return;
+      e.preventDefault(); stop();
+      const r = cv.getBoundingClientRect();
+      if (e.ctrlKey || e.metaKey) zoomAt(cam.s * Math.exp(-e.deltaY * .01), e.clientX - r.left, e.clientY - r.top);
+      else { cam.x -= e.deltaX; cam.y -= e.deltaY; apply(); }
+    }, { passive: false });
+    const mid = () => [cv.clientWidth / 2, cv.clientHeight / 2];
+    const zoomBy = f => { const [mx, my] = mid(); const s = clamp(cam.s * f, MIN, MAX); fly({ s, x: mx - (mx - cam.x) * s / cam.s, y: my - (my - cam.y) * s / cam.s }, 350); };
+    cv.querySelector('.cv-in').onclick = () => zoomBy(1.4);
+    cv.querySelector('.cv-out').onclick = () => zoomBy(1 / 1.4);
+    cv.querySelector('.cv-fit').onclick = () => { if (focus >= 0) close(); else fit(700); };
+
+    const keys = e => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowRight') open((focus + 1) % items.length);
+      else if (e.key === 'ArrowLeft') open(focus < 0 ? items.length - 1 : (focus - 1 + items.length) % items.length);
+      else if (e.key === '+' || e.key === '=') zoomBy(1.4);
+      else if (e.key === '-') zoomBy(1 / 1.4);
+      else if (e.key === '0') fit(600);
+    };
+    /* phones get their own, taller arrangement (m: [x, y]) so the works are not tiny */
+    const narrow = matchMedia('(max-width: 759px)');
+    function base(k) { const it = items[k]; return narrow.matches && it.m ? it.m : [it.x, it.y]; }
+    const place = () => {
+      const m = narrow.matches;
+      ws.forEach((w, k) => { if (w.classList.contains('spread')) return; const [x, y] = base(k); w.style.left = x + 'px'; w.style.top = y + 'px'; });
+      world.querySelectorAll('.cv-note').forEach((el, k) => { const n = notes[k], [x, y] = m && n.m ? n.m : [n.x, n.y]; el.style.left = x + 'px'; el.style.top = y + 'px'; });
+    };
+    place();
+    /* the opening view: the whole board on a computer; on a phone, the board's width, from the top */
+    const startView = () => {
+      const b = bounds();
+      if (!narrow.matches) return frame(...b, 1);
+      const a = area(), s = clamp((a.r - a.l) / (b[2] - b[0]), MIN, 1);
+      return { s, x: a.l - b[0] * s, y: a.t - b[1] * s };
+    };
+    function start(ms) { fly(startView(), ms); }
+    const resize = () => { place(); if (focus >= 0) open(focus); else start(0); };
+    addEventListener('keydown', keys); addEventListener('resize', resize);
+    cleanup.push(() => { stop(); removeEventListener('keydown', keys); removeEventListener('resize', resize); document.body.classList.remove('is-canvas'); });
+
+    /* arrive: the board settles in from a little further away */
+    const t = startView(), cx = cv.clientWidth / 2, cy = cv.clientHeight / 2;
+    Object.assign(cam, { s: t.s * .86, x: cx - (cx - t.x) * .86, y: cy - (cy - t.y) * .86 });
+    apply(); fly(t, 1300);
   }
 
   /* ── about ───────────────────────────────────────────────────────────── */
