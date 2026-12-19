@@ -818,7 +818,7 @@
   document.querySelector('.skip').addEventListener('click', e => { e.preventDefault(); main.focus(); });
   /* on touch screens a tapped row lights up in its colour first, like the hover on a computer */
   document.addEventListener('click', e => {
-    const row = e.target.closest?.('a.row');
+    const row = e.target.closest?.('a.row, a.pn-b');   /* index rows and the previous / next buttons */
     if (!row || fine.matches || reduce.matches || row.classList.contains('tapped') || e.metaKey || e.ctrlKey) return;
     e.preventDefault(); e.stopImmediatePropagation();
     row.classList.add('tapped');
