@@ -232,7 +232,7 @@
       }
       const sz = SZ[it.src];
       const ar = crop ? ratio : sz ? `${sz[0]}/${sz[1]}` : '';
-      const st = ar ? ` style="aspect-ratio:${esc(ar)}"` : '';
+      const st = ar || it.radius ? ` style="${ar ? `aspect-ratio:${esc(ar)};` : ''}${it.radius ? `border-radius:${esc(it.radius)};overflow:hidden` : ''}"` : '';   /* radius: rounds off a phone recording's corners */
       const pos = it.position ? ` style="object-position:${esc(it.position)}"` : '';
       const cls = `m${it.fit === 'contain' ? ' contain' : ''}`;
       if (isVideo(it.src)) {
@@ -246,7 +246,7 @@
     const block = b => {
       if (b.type === 'media') {
         const crop = !!b.ratio;
-        const w = b.width ? ` style="--mw:${esc(b.width)}"` : '';
+        const w = b.width ? ` style="--mw:${esc(b.width)}${b.mwidth ? `;--mmw:${esc(b.mwidth)}` : ''}"` : '';   /* mwidth: its width on phones */
         return `<div class="media c${clamp(b.cols || 1, 1, 3)}${crop ? ' crop' : ''}${b.plain ? ' plain' : ''}${b.width ? ' narrow' : ''}"${w}>${(b.items || []).map(it => item(it, crop, b.ratio)).join('')}</div>`;
       }
       if (b.type === 'posters') {   /* every poster at once; a click opens it large with its line */
@@ -304,7 +304,7 @@
       if (b.type === 'persona') {
         const li = a => (a || []).map(t => `<li>${esc(t)}</li>`).join('');
         return `<section class="dia">${lab}<div class="persona">
-          <img src="${esc(b.photo)}" alt="${esc(b.photoAlt || b.name)}" loading="lazy" decoding="async">
+          <div class="pe-ph"><img src="${esc(b.photo)}" alt="${esc(b.photoAlt || b.name)}" loading="lazy" decoding="async"></div>
           <div class="pe-info"><h3>${esc(b.name)}</h3><p class="pe-tags">${(b.tags || []).map(t => `<span>${esc(t)}</span>`).join('')}</p>
             <div class="pe-cols"><div><h4 class="lbl">Goals</h4><ul>${li(b.goals)}</ul></div><div><h4 class="lbl">Pain points</h4><ul>${li(b.pains)}</ul></div></div></div></div></section>`;
       }
@@ -330,6 +330,10 @@
       }
       if (b.type === 'swatches') {
         return `<section class="txt">${lab}<div class="body"><div class="sw">${(b.items || []).map(c => `<div><i style="--c:${esc(c)}"></i><span>${esc(c)}</span></div>`).join('')}</div></div></section>`;
+      }
+      if (b.type === 'apps') {   /* a row of app icons, each with what it covers */
+        return `<section class="txt">${lab}<div class="body">${b.lead ? `<p class="lead">${esc(b.lead)}</p>` : ''}${(b.body || []).map(t => `<p>${esc(t)}</p>`).join('')}
+          <ul class="apps">${(b.items || []).map((it, k) => `<li style="--i:${k}"><img src="${esc(it.icon)}" alt="${esc(it.alt || '')}" loading="lazy" decoding="async"><span>${esc(it.text)}</span></li>`).join('')}</ul></div></section>`;
       }
       if (b.type === 'text') {
         return `<section class="txt">${lab}<div class="body">
@@ -364,14 +368,7 @@
 
     revealOnScroll([...main.querySelectorAll('.p-main > *')], 110, 200);
     playOnView([...main.querySelectorAll('.stats, .flow, .jt, .duo, .tl, .ia, .ia2, .flows')]);
-    /* timeline bars keep their start month, but never run past the right edge */
-    const fitBars = () => main.querySelectorAll('.tl-bar').forEach(bar => {
-      bar.style.marginLeft = '';
-      const pw = bar.parentElement.clientWidth, left = parseFloat(getComputedStyle(bar).marginLeft) || 0;
-      if (left + bar.offsetWidth > pw + 0.5) bar.style.marginLeft = Math.max(0, pw - bar.offsetWidth) + 'px';
-    });
-    fitBars(); document.fonts?.ready.then(fitBars);
-    addEventListener('resize', fitBars); cleanup.push(() => removeEventListener('resize', fitBars));
+
     main.querySelectorAll('.seq-in').forEach(seq => {
       const cards = [...seq.children];
       cards.forEach(c => { const v = document.createElement('span'); v.className = 'veil'; c.appendChild(v); });
@@ -453,6 +450,8 @@
       cam.x = px - (px - cam.x) * s / cam.s; cam.y = py - (py - cam.y) * s / cam.s; cam.s = s; apply();
     };
     /* the free part of the screen, leaving room for the title, buttons and the open card */
+    const pnH = () => cv.style.setProperty('--pnh', (cv.querySelector('.cv-pn').offsetHeight + 16) + 'px');
+    pnH();
     const area = () => {
       const W = cv.clientWidth, H = cv.clientHeight, small = W < 760;
       const open = focus >= 0;
@@ -501,6 +500,18 @@
     };
     const unfilm = (w, j) => {
       if (items[j].set) unspread(w, items[j]); const v = w.querySelector('video'); if (v) { v.pause(); v.remove(); w.style.height = size(items[j]).toFixed(0) + 'px'; } };
+    const cardHTML = (it, k) => `<button class="cv-x" type="button">Close</button>
+        <div class="lb-head"><div><span class="lbl">Title</span><h2 class="val">${esc(it.title)}</h2></div><div class="lb-count"><span class="lbl">No.</span><span class="val">${pad2(k + 1)} / ${pad2(items.length)}</span></div></div>
+        ${it.text ? `<p class="lb-text">${esc(it.text)}</p>` : ''}
+        <div class="lb-nav"><button class="cv-p" type="button">← Previous</button><button class="cv-n" type="button">Next →</button></div>`;
+    /* the card is as tall as the longest description, so Previous / Next sit in the same place for every work */
+    const cardH = () => {
+      cv.style.removeProperty('--cardh');
+      const m = card.cloneNode(false); m.hidden = false; m.style.cssText = 'visibility:hidden;height:auto;max-height:none;animation:none';
+      cv.appendChild(m);
+      let h = 0; items.forEach((it, k) => { m.innerHTML = cardHTML(it, k); h = Math.max(h, m.offsetHeight); });
+      m.remove(); cv.style.setProperty('--cardh', h + 'px');
+    };
     /* opening one work: the board glides to it, the rest dim, its details slide in */
     const open = k => {
       focus = k;
@@ -508,10 +519,7 @@
       ws.forEach((w, j) => { w.classList.toggle('on', j === k); if (j !== k) unfilm(w, j); });
       cv.classList.add('focus');
       card.hidden = false;
-      card.innerHTML = `<button class="cv-x" type="button">Close</button>
-        <div class="lb-head"><div><span class="lbl">Title</span><h2 class="val">${esc(it.title)}</h2></div><div class="lb-count"><span class="lbl">No.</span><span class="val">${pad2(k + 1)} / ${pad2(items.length)}</span></div></div>
-        ${it.text ? `<p class="lb-text">${esc(it.text)}</p>` : ''}
-        <div class="lb-nav"><button class="cv-p" type="button">← Previous</button><button class="cv-n" type="button">Next →</button></div>`;
+      card.innerHTML = cardHTML(it, k);
       card.querySelector('.cv-x').onclick = close;
       card.querySelector('.cv-p').onclick = () => open((k - 1 + items.length) % items.length);
       card.querySelector('.cv-n').onclick = () => open((k + 1) % items.length);
@@ -536,18 +544,22 @@
     };
     function close() {
       if (focus < 0) return;
-      focus = -1; cv.classList.remove('focus'); card.hidden = true;
+      cv.classList.remove('focus'); card.hidden = true;
+      const k = focus; focus = -1;
       ws.forEach((w, j) => { w.classList.remove('on'); unfilm(w, j); });
-      start(800);
+      if (narrow.matches && k >= 0) {   /* on a phone, step back but stay where you were wandering */
+        const [x, y] = base(k), it = items[k], s = .42;
+        fly({ s, x: cv.clientWidth / 2 - (x + it.w / 2) * s, y: cv.clientHeight / 2 - (y + size(it) / 2) * s }, 700);
+      } else start(800);
     }
 
     /* dragging, pinching and scrolling */
     const pts = new Map();
-    let moved = 0, last = null, pinch = null;
+    let moved = 0, last = null, pinch = null, pinched = false, vel = { x: 0, y: 0, t: 0 };
     cv.addEventListener('pointerdown', e => {
       if (e.target.closest('.cv-zoom, .cv-card, .cv-pn, .cv-head a, video')) return;
       stop(); pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (pts.size === 1) { moved = 0; last = { x: e.clientX, y: e.clientY }; }
+      if (pts.size === 1) { moved = 0; pinched = false; last = { x: e.clientX, y: e.clientY }; vel = { x: 0, y: 0, t: performance.now() }; }
       if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), s: cam.s }; }
     });
     cv.addEventListener('pointermove', e => {
@@ -557,21 +569,41 @@
       if (pts.size >= 2 && pinch) {
         const [a, b] = [...pts.values()];
         zoomAt(pinch.s * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top);
-        moved = 99; cv.classList.add('dragging'); return;
+        moved = 99; pinched = true; cv.classList.add('dragging'); return;
       }
       const dx = e.clientX - last.x, dy = e.clientY - last.y;
       last = { x: e.clientX, y: e.clientY }; moved += Math.abs(dx) + Math.abs(dy);
       if (moved > 4) {   /* only now does it count as a drag (so a plain click still opens a work) */
         if (!cv.classList.contains('dragging')) { cv.classList.add('dragging'); try { cv.setPointerCapture(e.pointerId); } catch {} }
         cam.x += dx; cam.y += dy; apply();
+        const now = performance.now(), dt = Math.max(1, now - vel.t);   /* remember how fast it was moving, for the glide after */
+        vel = { x: vel.x * .6 + dx / dt * .4, y: vel.y * .6 + dy / dt * .4, t: now };
       }
     });
+    /* let go and the board keeps gliding, then eases to a stop; it never drifts off into empty space */
+    const glide = () => {
+      if (reduce.matches || performance.now() - vel.t > 120 || Math.hypot(vel.x, vel.y) < .15) { home(); return; }
+      let vx = vel.x, vy = vel.y, t0 = performance.now();
+      const tick = now => {
+        const dt = Math.min(40, now - t0); t0 = now;
+        cam.x += vx * dt; cam.y += vy * dt; apply();
+        const f = Math.pow(.94, dt / 16); vx *= f; vy *= f;
+        anim = Math.hypot(vx, vy) > .02 ? requestAnimationFrame(tick) : (home(), 0);
+      };
+      anim = requestAnimationFrame(tick);
+    };
+    const home = () => {   /* if you wander off the board, it slides back so works stay in view */
+      if (focus >= 0) return;
+      const b = bounds(), pad = 200, cx = (cv.clientWidth / 2 - cam.x) / cam.s, cy = (cv.clientHeight / 2 - cam.y) / cam.s;   /* keep the middle of the screen well inside the board */
+      const nx = clamp(cx, b[0] + pad, b[2] - pad), ny = clamp(cy, b[1] + pad, b[3] - pad);
+      if (nx !== cx || ny !== cy) fly({ s: cam.s, x: cv.clientWidth / 2 - nx * cam.s, y: cv.clientHeight / 2 - ny * cam.s }, 600);
+    };
     const up = e => {
       if (!pts.has(e.pointerId)) return;
       pts.delete(e.pointerId);
       if (pts.size < 2) pinch = null;
       if (pts.size === 1) last = { ...[...pts.values()][0] };
-      if (!pts.size) setTimeout(() => cv.classList.remove('dragging'), 0);
+      if (!pts.size) { if (cv.classList.contains('dragging') && !pinched) glide(); else if (pinched) home(); setTimeout(() => cv.classList.remove('dragging'), 0); }
     };
     cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
     cv.addEventListener('click', e => {
@@ -592,7 +624,7 @@
     const zoomBy = f => { const [mx, my] = mid(); const s = clamp(cam.s * f, MIN, MAX); fly({ s, x: mx - (mx - cam.x) * s / cam.s, y: my - (my - cam.y) * s / cam.s }, 350); };
     cv.querySelector('.cv-in').onclick = () => zoomBy(1.4);
     cv.querySelector('.cv-out').onclick = () => zoomBy(1 / 1.4);
-    cv.querySelector('.cv-fit').onclick = () => { if (focus >= 0) close(); else fit(700); };
+    cv.querySelector('.cv-fit').onclick = () => { if (focus >= 0) close(); else fit(700); };   /* Fit: the whole board */
 
     const keys = e => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -603,24 +635,27 @@
       else if (e.key === '-') zoomBy(1 / 1.4);
       else if (e.key === '0') fit(600);
     };
-    /* phones get their own, taller arrangement (m: [x, y]) so the works are not tiny */
+    /* phones get the same scattered board as computers: you wander it rather than scroll it */
     const narrow = matchMedia('(max-width: 759px)');
-    function base(k) { const it = items[k]; return narrow.matches && it.m ? it.m : [it.x, it.y]; }
+    function base(k) { const it = items[k]; return [it.x, it.y]; }
     const place = () => {
       const m = narrow.matches;
       ws.forEach((w, k) => { if (w.classList.contains('spread')) return; const [x, y] = base(k); w.style.left = x + 'px'; w.style.top = y + 'px'; });
-      world.querySelectorAll('.cv-note').forEach((el, k) => { const n = notes[k], [x, y] = m && n.m ? n.m : [n.x, n.y]; el.style.left = x + 'px'; el.style.top = y + 'px'; });
+      world.querySelectorAll('.cv-note').forEach((el, k) => { const n = notes[k], [x, y] = [n.x, n.y]; el.style.left = x + 'px'; el.style.top = y + 'px'; });
     };
-    place();
-    /* the opening view: the whole board on a computer; on a phone, the board's width, from the top */
+    place(); cardH();
+    /* the opening view: the whole board on a computer; on a phone, a close-up of the middle, the rest just off screen */
     const startView = () => {
       const b = bounds();
-      if (!narrow.matches) return frame(...b, 1);
-      const a = area(), s = clamp((a.r - a.l) / (b[2] - b[0]), MIN, 1);
-      return { s, x: a.l - b[0] * s, y: a.t - b[1] * s };
+      if (!narrow.matches) {   /* a computer opens a step closer than the whole board, so it invites wandering; Fit shows it all */
+        const f = frame(...b, 1), s = Math.min(.62, f.s * 1.55), a = area(), cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
+        return { s, x: (a.l + a.r) / 2 - cx * s, y: (a.t + a.b) / 2 - cy * s + 110 };   /* nudged down so the top row clears the title */
+      }
+      const s = .42, a = area(), cx = (b[0] + b[2]) / 2 - 80, cy = (b[1] + b[3]) / 2 - 60;
+      return { s, x: (a.l + a.r) / 2 - cx * s, y: (a.t + a.b) / 2 - cy * s };
     };
     function start(ms) { fly(startView(), ms); }
-    const resize = () => { place(); if (focus >= 0) open(focus); else start(0); };
+    const resize = () => { pnH(); cardH(); place(); if (focus >= 0) open(focus); else start(0); };
     addEventListener('keydown', keys); addEventListener('resize', resize);
     cleanup.push(() => { stop(); removeEventListener('keydown', keys); removeEventListener('resize', resize); document.body.classList.remove('is-canvas'); });
 

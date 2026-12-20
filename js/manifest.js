@@ -360,6 +360,18 @@ window.ASSET_SIZES = {
 1013,
 1800
 ],
+"assets/playground/bloom-sm.webp": [
+619,
+1100
+],
+"assets/playground/bloom.mp4": [
+1080,
+1920
+],
+"assets/playground/bloom.webp": [
+1012,
+1800
+],
 "assets/playground/building-sm.webp": [
 880,
 1100

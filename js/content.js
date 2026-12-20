@@ -193,14 +193,21 @@ window.SITE = {
         { type: 'text', label: 'Problem',
           body: ['After a move, everyday life has to be rebuilt from scratch. Local information is scattered across several apps, online recommendations are hard to trust, and it is hard to see what is happening nearby.'] },
 
-        { type: 'timeline', label: 'Process', span: 8, marks: [[1, 'Apr'], [3, 'May'], [5, 'Jun'], [7, 'Jul']],
+        { type: 'timeline', label: 'Process', span: 8,   /* one unit = two weeks, so each bar is as long as its duration */ marks: [[1, 'Apr'], [3, 'May'], [5, 'Jun'], [7, 'Jul']],
           items: [
-            { title: 'Research & Discovery', sub: 'Problem • Users • Market', dur: '5 weeks', from: 0.8, to: 4.15 },
-            { title: 'Ideation & Definition', sub: 'Personas • Vision • Features', dur: '2 weeks', from: 1.05, to: 2.95 },
-            { title: 'UX Design', sub: 'User flow • Wireframes', dur: '4 weeks', from: 3, to: 5.9 },
-            { title: 'UI Design & Prototype', sub: 'Visual language • Prototype • Final UI', dur: '2 weeks', from: 5.3, to: 7.25 }] },
-        { type: 'text', label: 'Market', lead: 'Four apps, one neighbourhood.',
-          body: ['Research looked at four existing apps that each cover one part of local life. Homie brings what they do into a single place.'] },
+            { title: 'Research & Discovery', sub: 'Problem • Users • Market', dur: '5 weeks', from: 0.8, to: 3.3 },
+            { title: 'Ideation & Definition', sub: 'Personas • Vision • Features', dur: '2 weeks', from: 1.05, to: 2.05 },
+            { title: 'UX Design', sub: 'User flow • Wireframes', dur: '4 weeks', from: 3, to: 5 },
+            { title: 'UI Design & Prototype', sub: 'Visual language • Prototype • Final UI', dur: '2 weeks', from: 5.3, to: 6.3 }] },
+        { type: 'apps', label: 'Market', lead: 'Four apps. One neighbourhood.',
+          body: ['We explored four existing platforms, each addressing a different aspect of local life.'],
+          items: [
+            { icon: 'assets/homie/app-1.webp', alt: 'App icon: a dark R with a red dot', text: 'Community & connectivity' },
+            { icon: 'assets/homie/app-2.webp', alt: 'App icon: a white bird in a blue circle', text: 'Local information & recommendations' },
+            { icon: 'assets/homie/app-3.webp', alt: 'App icon: a white m on a pink shape', text: 'Social events & shared interests' },
+            { icon: 'assets/homie/app-4.webp', alt: 'App icon: a green map pin over a crowd', text: 'Local discovery' }] },
+        { type: 'text', label: 'The opportunity', lead: 'A fragmented experience. One connected solution.',
+          body: ['Homie brings these local experiences together in a single neighbourhood platform.'] },
 
         { type: 'persona', label: 'Persona', photo: 'assets/homie/noa.webp', photoAlt: 'Portrait of Noa, smiling, on a city street',
           name: 'Noa Levi', tags: ['32', 'New to the city', 'Young parent', 'Content editor'],
@@ -237,6 +244,7 @@ window.SITE = {
         { type: 'text', label: 'Final product',
           body: ['A neighbourhood map, place pages with tips from neighbours, a community feed with local updates and alerts, groups, and an AI guide that answers from local recommendations.'] },
         { type: 'media', cols: 1, plain: true, width: '82%', items: [{ src: 'assets/homie/final-screens-2.webp', alt: 'Nine final Homie screens: splash, place page, map route, home, community, event page, map, AI discovery guide and event confirmation' }] },
+        { type: 'media', cols: 1, plain: true, width: '36%', mwidth: '62%', ratio: '560/1160', items: [{ src: 'assets/homie/app-demo.mp4', poster: 'assets/homie/app-demo-poster.webp', alt: 'Screen recording of the Homie prototype: the map, places nearby and the home feed' }] },
 
         { type: 'text', label: 'Learnings',
           list: ['Research should drive design decisions.', 'Good UX is about solving problems.', 'Iteration leads to better solutions.', 'AI can support the entire design process.'] }
@@ -369,20 +377,20 @@ window.SITE = {
       ink: '#FFFFFF',
       cover: 'assets/posters/water-towers.webp',
       /* optional: on the homepage these swap one after another while the row is hovered */
-      previews: ['assets/posters/water-towers-sm.webp', 'assets/posters/jabalia-sm.webp', 'assets/posters/october-700-sm.webp', 'assets/posters/sof-sof-sm.webp', 'assets/posters/screen-prints-sm.webp', 'assets/playground/can-yellow-sm.webp', 'assets/playground/building-sm.webp', 'assets/playground/bauhaus-sm.webp', 'assets/playground/cactus-sm.webp', 'assets/playground/creatures-sm.webp', 'assets/playground/drawing-sm.webp', 'assets/playground/newspaper-2-sm.webp', 'assets/playground/asfur-1-sm.webp'],
+      previews: ['assets/posters/water-towers-sm.webp', 'assets/posters/jabalia-sm.webp', 'assets/posters/october-700-sm.webp', 'assets/posters/sof-sof-sm.webp', 'assets/posters/screen-prints-sm.webp', 'assets/playground/can-yellow-sm.webp', 'assets/playground/building-sm.webp', 'assets/playground/bauhaus-sm.webp', 'assets/playground/cactus-sm.webp', 'assets/playground/creatures-sm.webp', 'assets/playground/drawing-sm.webp', 'assets/playground/newspaper-2-sm.webp', 'assets/playground/asfur-1-sm.webp', 'assets/playground/bloom-sm.webp'],
       summary: 'Posters, prints and other creative experiments.',
       intro: 'Click a poster to see it larger, with a line about it.',
       roles: ['Poster design', 'Typography'],
       meta: [['Year', '']],
-      /* a board you can drag and zoom: x / y place each work (m: [x, y] on phones), w is its width, r a small tilt in degrees */
+      /* a board you can drag and zoom: x / y place each work, w is its width, r a small tilt in degrees */
       canvas: {
-        notes: [{ x: 1580, y: 40, m: [620, -120], w: 230, r: 3, text: 'Posters, prints and other creative experiments.' }],
+        notes: [{ x: 1580, y: 40, w: 230, r: 3, text: 'Posters, prints and other creative experiments.' }],
         items: [
-        { src: 'assets/posters/water-towers.webp', thumb: 'assets/posters/water-towers-sm.webp', title: 'Settlement Towers', alt: 'Sepia photographs of nine water towers, each traced in thick black marker, with handwritten Hebrew place names and arrows around the grid', text: 'A poster showcasing the settlement towers in the moshavim of my regional council, created using a combination of photography, illustration and typography.', x: 0, y: 140, m: [0, 0], w: 440, r: -2 },
-        { src: 'assets/posters/jabalia.webp', thumb: 'assets/posters/jabalia-sm.webp', title: 'The Exit from Jabalia', alt: 'Vertical white Hebrew headline over a blue sky and destroyed buildings, with a short Hebrew text and the date 29.05.2024', text: 'A photograph I took during my second reserve duty, on the way out of Jabalia. The work reflects on the emotional and physical tension of that moment, using typography to echo the silence, exhaustion and fragility embedded in the scene.', x: 560, y: 0, m: [520, 80], w: 380, r: 1.5 },
-        { src: 'assets/posters/october-700.webp', thumb: 'assets/posters/october-700-sm.webp', title: '700 October', alt: 'Black poster with the Hebrew words "700 in October" in the centre, 699 fading above and 701 below', text: 'A poster for the 700th day of the war, as the count of the hostages in Gaza keeps going and does not end.', x: 1060, y: 170, m: [10, 690], w: 420, r: -1 },
-        { src: 'assets/posters/sof-sof.webp', thumb: 'assets/posters/sof-sof-sm.webp', title: 'Finally', alt: 'The Hebrew words "sof sof" (finally) written twice in yellow ribbons on white', text: 'A poster expressing the emotional moment of finally bringing the hostages home, portraying the expression “Finally” in Hebrew.', x: 260, y: 830, m: [520, 710], w: 400, r: 2 },
-        { src: 'assets/posters/screen-prints.webp', thumb: 'assets/posters/screen-prints-sm.webp', video: 'assets/posters/screen-prints.mp4', videoPoster: 'assets/posters/screen-prints-poster.webp', title: 'Screen prints', alt: 'Screen-printed poster of everyday Israeli icons, a chair, cactus, hamsa, falafel and the word chai, in blue on cream paper, on top of a stack of prints', text: 'Posters printed by hand in screen printing.', x: 820, y: 800, m: [500, 1320], w: 440, r: -1.5 },
+        { src: 'assets/posters/water-towers.webp', thumb: 'assets/posters/water-towers-sm.webp', title: 'Settlement Towers', alt: 'Sepia photographs of nine water towers, each traced in thick black marker, with handwritten Hebrew place names and arrows around the grid', text: 'A poster showcasing the settlement towers in the moshavim of my regional council, created using a combination of photography, illustration and typography.', x: 0, y: 140, w: 440, r: -2 },
+        { src: 'assets/posters/jabalia.webp', thumb: 'assets/posters/jabalia-sm.webp', title: 'The Exit from Jabalia', alt: 'Vertical white Hebrew headline over a blue sky and destroyed buildings, with a short Hebrew text and the date 29.05.2024', text: 'A photograph I took during my second reserve duty, on the way out of Jabalia. The work reflects on the emotional and physical tension of that moment, using typography to echo the silence, exhaustion and fragility embedded in the scene.', x: 560, y: 0, w: 380, r: 1.5 },
+        { src: 'assets/posters/october-700.webp', thumb: 'assets/posters/october-700-sm.webp', title: '700 October', alt: 'Black poster with the Hebrew words "700 in October" in the centre, 699 fading above and 701 below', text: 'A poster for the 700th day of the war, as the count of the hostages in Gaza keeps going and does not end.', x: 1060, y: 170, w: 420, r: -1 },
+        { src: 'assets/posters/sof-sof.webp', thumb: 'assets/posters/sof-sof-sm.webp', title: 'Finally', alt: 'The Hebrew words "sof sof" (finally) written twice in yellow ribbons on white', text: 'A poster expressing the emotional moment of finally bringing the hostages home, portraying the expression “Finally” in Hebrew.', x: 260, y: 830, w: 400, r: 2 },
+        { src: 'assets/posters/screen-prints.webp', thumb: 'assets/posters/screen-prints-sm.webp', video: 'assets/posters/screen-prints.mp4', videoPoster: 'assets/posters/screen-prints-poster.webp', title: 'Screen prints', alt: 'Screen-printed poster of everyday Israeli icons, a chair, cactus, hamsa, falafel and the word chai, in blue on cream paper, on top of a stack of prints', text: 'Posters printed by hand in screen printing.', x: 820, y: 800, w: 440, r: -1.5 },
         { src: 'assets/playground/can-yellow.webp', thumb: 'assets/playground/can-yellow-sm.webp', title: 'Four Emotions', alt: 'A series of four cans and their patterns',
           text: 'I created images for four emotions, joy, anger, sadness and indifference, and applied them to a real product: a series of cans.',
           cols: 4, set: [
@@ -394,20 +402,21 @@ window.SITE = {
             { src: 'assets/playground/pattern-red.webp', thumb: 'assets/playground/pattern-red-sm.webp', alt: 'Red geometric pattern of triangles and arcs' },
             { src: 'assets/playground/pattern-blue.webp', thumb: 'assets/playground/pattern-blue-sm.webp', alt: 'Blue geometric pattern of circles and half circles' },
             { src: 'assets/playground/pattern-grey.webp', thumb: 'assets/playground/pattern-grey-sm.webp', alt: 'Grey geometric pattern of stripes, circles and diamonds' }
-          ], x: 1580, y: 430, m: [30, 1330], w: 380, r: 2 },
-        { src: 'assets/playground/building.webp', thumb: 'assets/playground/building-sm.webp', title: 'Building Abstraction', alt: 'A tower reduced to flat red, white and black shapes on a red ground', text: 'Reducing a building to its essential shapes.', x: 1360, y: 1010, m: [540, 2010], w: 360, r: -1.5 },
-        { src: 'assets/playground/bauhaus.webp', thumb: 'assets/playground/bauhaus-sm.webp', video: 'assets/playground/bauhaus.mp4', videoPoster: 'assets/playground/bauhaus.webp', title: 'Bauhaus Gardening Tools', alt: 'Gardening tools drawn in red, yellow, blue and black geometric shapes under the word Bauhaus', text: 'Gardening tools inspired by the Bauhaus movement.', x: -440, y: 690, m: [70, 1930], w: 300, r: 1.5 },
-        { src: 'assets/playground/cactus.webp', thumb: 'assets/playground/cactus-sm.webp', title: 'Cactus', alt: 'Green cactus skin texture with pale yellow spines', text: 'Creating a texture.', x: -420, y: 40, m: [40, 2580], w: 340, r: -2 },
-        { src: 'assets/playground/creatures.webp', thumb: 'assets/playground/creatures-sm.webp', title: '40 Creatures', alt: 'A grater abstracted step by step into a grid of black and orange creature-like shapes', text: 'An abstraction process that grows into a family of 40 creatures.', x: 2080, y: 80, m: [520, 2580], w: 380, r: 1.5 },
-        { src: 'assets/playground/drawing.webp', thumb: 'assets/playground/drawing-sm.webp', title: 'Drawing', alt: 'Pencil sketch of a seated figure on an easel, with the model in the background', text: 'A drawing study.', x: 1790, y: 1040, m: [10, 3160], w: 340, r: -2 },
-        { src: 'assets/playground/newspaper-2.webp', thumb: 'assets/playground/newspaper-2-sm.webp', title: 'Pixelated Newspaper', alt: 'An open newspaper spread printed fully pixelated', text: 'A message exercise: a pixelated newspaper as the image of a cube without sides.', x: 2190, y: 700, m: [520, 3220], w: 380, r: 1 },
+          ], x: 1580, y: 430, w: 380, r: 2 },
+        { src: 'assets/playground/building.webp', thumb: 'assets/playground/building-sm.webp', title: 'Building Abstraction', alt: 'A tower reduced to flat red, white and black shapes on a red ground', text: 'Reducing a building to its essential shapes.', x: 1360, y: 1010, w: 360, r: -1.5 },
+        { src: 'assets/playground/bauhaus.webp', thumb: 'assets/playground/bauhaus-sm.webp', video: 'assets/playground/bauhaus.mp4', videoPoster: 'assets/playground/bauhaus.webp', title: 'Bauhaus Gardening Tools', alt: 'Gardening tools drawn in red, yellow, blue and black geometric shapes under the word Bauhaus', text: 'Gardening tools inspired by the Bauhaus movement.', x: -440, y: 690, w: 300, r: 1.5 },
+        { src: 'assets/playground/cactus.webp', thumb: 'assets/playground/cactus-sm.webp', title: 'Cactus', alt: 'Green cactus skin texture with pale yellow spines', text: 'Creating a texture.', x: -420, y: 40, w: 340, r: -2 },
+        { src: 'assets/playground/creatures.webp', thumb: 'assets/playground/creatures-sm.webp', title: '40 Creatures', alt: 'A grater abstracted step by step into a grid of black and orange creature-like shapes', text: 'An abstraction process that grows into a family of 40 creatures.', x: 2080, y: 80, w: 380, r: 1.5 },
+        { src: 'assets/playground/drawing.webp', thumb: 'assets/playground/drawing-sm.webp', title: 'Drawing', alt: 'Pencil sketch of a seated figure on an easel, with the model in the background', text: 'A drawing study.', x: 1790, y: 1040, w: 340, r: -2 },
+        { src: 'assets/playground/newspaper-2.webp', thumb: 'assets/playground/newspaper-2-sm.webp', title: 'Pixelated Newspaper', alt: 'An open newspaper spread printed fully pixelated', text: 'A message exercise: a pixelated newspaper as the image of a cube without sides.', x: 2190, y: 700, w: 380, r: 1 },
         { src: 'assets/playground/asfur-1.webp', thumb: 'assets/playground/asfur-1-sm.webp', title: 'Asfur', alt: 'Three typographic posters for the series Asfur',
           text: 'Typographic posters for the series Asfur.',
           cols: 3, set: [
             { src: 'assets/playground/asfur-1.webp', thumb: 'assets/playground/asfur-1-sm.webp', alt: 'Hebrew letters set in a loose grid on white' },
             { src: 'assets/playground/asfur-2.webp', thumb: 'assets/playground/asfur-2-sm.webp', alt: 'The word Asfur in heavy black type at the foot of a white poster' },
             { src: 'assets/playground/asfur-3.webp', thumb: 'assets/playground/asfur-3-sm.webp', alt: 'The words Es Pur in large brush-like black letters' }
-          ], x: -470, y: 1330, m: [260, 3800], w: 340, r: -1.5 }
+          ], x: -470, y: 1330, w: 340, r: -1.5 },
+        { src: 'assets/playground/bloom.webp', thumb: 'assets/playground/bloom-sm.webp', video: 'assets/playground/bloom.mp4', videoPoster: 'assets/playground/bloom.webp', title: 'Geometry in Bloom', alt: 'A flower built from pink and red squares on a mustard ground', text: 'Abstracting a flower, then growing a family of flowers from the same system.', x: 2200, y: 1300, w: 300, r: 1.5 }
         ]
       },
       blocks: []
